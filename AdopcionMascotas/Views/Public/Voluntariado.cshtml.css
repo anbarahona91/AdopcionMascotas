@@ -1,0 +1,42 @@
+﻿
+.text-bg-primary-subtle {
+    background: rgba(13,110,253,.12);
+    color: #0d6efd;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 1.75rem;
+}
+
+    .timeline::before {
+        content: "";
+        position: absolute;
+        left: .6rem;
+        top: .25rem;
+        bottom: .25rem;
+        width: 2px;
+        background: var(--bs-border-color);
+    }
+
+.timeline-item {
+    position: relative;
+    margin-bottom: .75rem;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 0;
+    top: .25rem;
+    width: .9rem;
+    height: .9rem;
+    border-radius: 50%;
+}
+
+.timeline-content {
+    padding-left: .75rem;
+}
+
+.hero-wave {
+    pointer-events: none;
+}

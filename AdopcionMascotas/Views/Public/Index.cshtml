@@ -1,0 +1,168 @@
+﻿@using AdopcionMascotas.Models.ViewModels
+@model PublicHomeViewModel
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Inicio";
+    var heroFondo = Url.Content("~/img/Fondos/hero-mascotas.png");
+}
+
+@* ------------------------------------------------------------------ *@
+@* HERO - Sección de impacto *@
+@* ------------------------------------------------------------------ *@
+<section class="position-relative hero-landing text-center text-white">
+    <div class="hero-bg" style="background-image:url('@heroFondo');"></div>
+    <div class="container py-6 py-lg-7 position-relative">
+        <h1 class="display-4 display-lg-2 fw-bolder mb-3 text-shadow-large">Dales un hogar, recibe amor verdadero</h1>
+        <p class="lead fs-5 fs-lg-4 mb-5 text-shadow-large">Rescatamos, cuidamos y promovemos la adopción responsable en Guatemala.</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="/adopta" class="btn btn-success btn-xl rounded-pill px-5 py-3 shadow-lg">
+                <i class="bi bi-heart-fill me-2"></i> Ver mascotas en adopción
+            </a>
+            <a href="/mision" class="btn btn-outline-light btn-xl rounded-pill px-5 py-3">
+                Conoce nuestra misión
+            </a>
+        </div>
+    </div>
+</section>
+
+@* ------------------------------------------------------------------ *@
+@* Sobre Nosotros - Mayor jerarquía visual *@
+@* ------------------------------------------------------------------ *@
+<section class="container py-5 py-lg-6">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-6 order-lg-2">
+            @* Cambio de orden en móvil/desktop para un layout más dinámico *@
+            <img class="img-fluid rounded-4 shadow-lg" src="~/img/ilustraciones/adopcion.png" alt="Adopción responsable" />
+        </div>
+        <div class="col-lg-6 order-lg-1">
+            <span class="text-primary fw-bold text-uppercase d-block mb-2">Nuestra labor</span>
+            <h2 class="fw-bolder display-6 mb-3">¿Quiénes somos?</h2>
+            <p class="fs-5 mb-3">
+                <strong>Amigos de Cuatro Patas</strong> es una organización sin fines de lucro que promueve la
+                adopción responsable, la educación sobre bienestar animal y la construcción de una comunidad más empática.
+            </p>
+            <p class="mb-4">
+                Trabajamos con albergues y rescatistas independientes para que cada mascota encuentre un hogar amoroso y permanente.
+            </p>
+            <div class="d-flex gap-2">
+                <a href="/mision" class="btn btn-primary btn-lg"><i class="bi bi-info-circle me-1"></i> Conoce más</a>
+                <a href="/Legal/Terminos" class="btn btn-outline-secondary btn-lg">Términos y Privacidad</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ------------------------------------------------------------------ *@
+@* Mascotas destacadas - Fondo de contraste *@
+@* ------------------------------------------------------------------ *@
+<section class="bg-body-tertiary py-5 py-lg-6">
+    <div class="container">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h2 class="fw-bolder display-6 mb-0">Ellos buscan un hogar 🏡</h2>
+            <a href="/adopta" class="btn btn-link fw-bold text-decoration-none">Ver todas <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        @if (Model?.MascotasDestacadas?.Any() == true)
+        {
+            <div class="row g-4">
+                @foreach (var m in Model.MascotasDestacadas)
+                {
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        @* Asegúrate que tu _MascotaCard use diseño de tarjeta atractivo y sombra *@
+                        @Html.Partial("_MascotaCard", m)
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info border-0 shadow-sm text-center p-4">
+                <p class="lead mb-0">¡Vuelve pronto! Aún no hay mascotas destacadas, pero puedes ver el listado completo para adoptar.</p>
+                <a href="/adopta" class="btn btn-info mt-3 text-white">Ir al listado completo</a>
+            </div>
+        }
+    </div>
+</section>
+
+@* ------------------------------------------------------------------ *@
+@* Cómo puedes ayudar - Tarjetas interactivas *@
+@* ------------------------------------------------------------------ *@
+<section class="container py-5 py-lg-6">
+    <h2 class="fw-bolder mb-5 text-center display-6">¿Cómo puedes ayudarnos a salvar más vidas?</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 action-card border-0">
+                @* Usamos action-card del CSS *@
+                <div class="card-body d-flex flex-column">
+                    <div class="display-4 mb-3 text-success"><i class="bi bi-house-heart"></i></div>
+                    <h5 class="card-title fw-bold">Adopta</h5>
+                    <p class="card-text flex-grow-1">Conoce el proceso y los requisitos para darle un hogar a una mascota. El regalo más grande es el amor.</p>
+                    <a href="/adopta" class="stretched-link fw-bold text-success">Ver proceso <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 action-card border-0">
+                <div class="card-body d-flex flex-column">
+                    <div class="display-4 mb-3 text-primary"><i class="bi bi-piggy-bank"></i></div>
+                    <h5 class="card-title fw-bold">Dona</h5>
+                    <p class="card-text flex-grow-1">Apoya con alimento, atención veterinaria o insumos de rescate. Toda ayuda es vital.</p>
+                    <a href="/donar" class="stretched-link fw-bold text-primary">Opciones de donación <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 action-card border-0">
+                <div class="card-body d-flex flex-column">
+                    <div class="display-4 mb-3 text-warning"><i class="bi bi-people"></i></div>
+                    <h5 class="card-title fw-bold">Sé voluntario</h5>
+                    <p class="card-text flex-grow-1">Únete a jornadas de rescate, eventos y campañas de sensibilización. Tu tiempo vale oro.</p>
+                    <a href="/voluntariado" class="stretched-link fw-bold text-warning">Quiero ayudar <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ------------------------------------------------------------------ *@
+@* Testimonios - Más visualmente atractivos *@
+@* ------------------------------------------------------------------ *@
+<section class="bg-body-tertiary py-5 py-lg-6">
+    <div class="container">
+        <h2 class="fw-bolder mb-5 text-center display-6">Historias felices 🐾</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <blockquote class="blockquote bg-white p-4 rounded-4 shadow-sm h-100 blockquote-pet">
+                    <p class="mb-3 lead fst-italic">“Adoptar a Toby cambió mi vida; ahora somos inseparables y mi hogar se siente completo.”</p>
+                    <footer class="blockquote-footer">María G. (Familia de Toby)</footer>
+                </blockquote>
+            </div>
+            <div class="col-md-4">
+                <blockquote class="blockquote bg-white p-4 rounded-4 shadow-sm h-100 blockquote-pet">
+                    <p class="mb-3 lead fst-italic">“Michi se adaptó rápido; es un compañero juguetón, amoroso y nos sigue a todas partes.”</p>
+                    <footer class="blockquote-footer">Luis R. (Familia de Michi)</footer>
+                </blockquote>
+            </div>
+            <div class="col-md-4">
+                <blockquote class="blockquote bg-white p-4 rounded-4 shadow-sm h-100 blockquote-pet">
+                    <p class="mb-3 lead fst-italic">“El proceso fue claro y responsable. ¡Gracias por guiarnos y presentarnos a nuestra nueva mejor amiga!”</p>
+                    <footer class="blockquote-footer">Familia Pérez (Adoptantes)</footer>
+                </blockquote>
+            </div>
+        </div>
+        <div class="text-center mt-5">
+            <a class="btn btn-outline-primary btn-lg rounded-pill" href="/historias"><i class="bi bi-star me-2"></i> Ver más historias de éxito →</a>
+        </div>
+    </div>
+</section>
+
+@* ------------------------------------------------------------------ *@
+@* CTA final - Llamada a la acción decisiva *@
+@* ------------------------------------------------------------------ *@
+<section class="container py-5 py-lg-6 text-center">
+    <h3 class="fw-bolder mb-3 display-6">¿Listo para cambiar una vida?</h3>
+    <p class="lead mb-4">Da el primer paso para ofrecer un hogar seguro. El amor que recibirás es incondicional.</p>
+    <a href="/adopta" class="btn btn-success btn-xl rounded-pill px-5 py-3 shadow-lg">
+        <i class="bi bi-paw-fill me-2"></i> Empezar el proceso de adopción
+    </a>
+</section>

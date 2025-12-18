@@ -1,0 +1,490 @@
+﻿@model AdopcionMascotas.Models.ViewModels.ConfiguracionViewModel
+
+@{
+    ViewData["Title"] = "Configuración del Sistema";
+}
+
+<!--Notificaciones-->
+<div id="contenedor-alertas">
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger mt-3">
+            <i class="bi bi-exclamation-triangle"></i> @TempData["Error"]
+        </div>
+    }
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success mt-3">
+            <i class="bi bi-check-circle"></i> @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["NuevoLogo"] != null)
+    {
+        <div class="alert alert-info d-flex align-items-center mt-4 shadow-sm rounded border border-primary-subtle">
+            <i class="bi bi-image me-2 fs-4 text-primary"></i>
+            <div>
+                <div class="fw-bold">Nuevo logo guardado exitosamente</div>
+                <div class="mt-2">
+                    <img src="~/img/Logos/@TempData["NuevoLogo"]" alt="Nuevo Logo" class="img-thumbnail shadow-sm border border-primary" style="max-height: 80px;" />
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (TempData["NuevoFondoLogin"] != null)
+    {
+        <div class="alert alert-info mt-3">
+            <i class="bi bi-image"></i> Nuevo fondo aplicado: @TempData["NuevoFondoLogin"]
+        </div>
+    }
+
+</div>
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h4><i class="bi bi-gear-fill"></i> Configuración del Sistema</h4>
+        </div>
+        <div class="card-body">
+            @if (TempData["Mensaje"] != null)
+            {
+                <div class="alert alert-success">@TempData["Mensaje"]</div>
+            }
+
+            <!-- Formulario único para guardar toda la configuración -->
+            <form method="post" asp-action="Index" asp-controller="Configuracion" enctype="multipart/form-data">
+                @Html.HiddenFor(model => model.Id)
+                @Html.AntiForgeryToken()
+
+                <!-- Navegación de pestañas -->
+                <ul class="nav nav-pills mb-3" id="configTabs">
+@*                     <li class="nav-item">
+                        <a class="nav-link active" id="notificaciones-tab" data-bs-toggle="tab" href="#notificaciones">
+                            <i class="bi bi-bell-fill"></i> Notificaciones
+                        </a>
+                    </li> *@
+                    <li class="nav-item">
+                        <a class="nav-link active" id="interfaz-tab" data-bs-toggle="tab" href="#interfaz">
+                            <i class="bi bi-display"></i> Interfaz
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="otros-tab" data-bs-toggle="tab" href="#otros">
+                            <i class="bi bi-sliders"></i> Otros Ajustes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="soporte-tab" data-bs-toggle="tab" href="#soporte">
+                            <i class="bi bi-headset"></i> Soporte
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="seguridad-tab" data-bs-toggle="tab" href="#seguridad">
+                            <i class="bi bi-shield-lock-fill"></i> Seguridad
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="correo-tab" data-bs-toggle="tab" href="#correo">
+                            <i class="bi bi-envelope-at-fill"></i> Servicio de Correo
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Contenido de pestañas -->
+                <div class="tab-content">
+
+                    <!-- Configuración de Notificaciones -->
+@*                     <div class="tab-pane fade show active" id="notificaciones">
+                        <div class="card shadow-sm p-3">
+                            <h5><i class="bi bi-exclamation-triangle-fill text-primary"></i> Avisos de Licencias</h5>
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Días de Aviso para Licencias Próximas a Vencer:</strong></label>
+                                <input type="number" class="form-control" asp-for="DiasAvisoLicencia" min="1" required />
+                            </div>
+
+                            <h5><i class="bi bi-wrench-adjustable-circle text-primary"></i> Avisos de Mantenimientos</h5>
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Días de aviso para mantenimiento próximo:</strong></label>
+                                <input type="number" class="form-control" asp-for="DiasAvisoMantenimiento" min="1" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    <strong>Ajuste de kilometraje para generar recordatorio:</strong>
+                                </label>
+                                <input type="number" class="form-control" asp-for="MargenKmRecordatorio" min="1" required />
+                                <small class="text-muted">Ejemplo: si se indica 500, el sistema generará el aviso 500 km antes del mantenimiento estimado.</small>
+                            </div>
+                        </div>
+                    </div> *@
+
+                    <!-- Configuración de Interfaz -->
+                    <div class="tab-pane fade show active" id="interfaz">
+                        <div class="card shadow-sm p-3">
+                            <h5><i class="bi bi-eye-fill text-primary"></i> Visualización de Datos</h5>
+                            <hr />
+
+                            <!-- Nombre del sistema -->
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Nombre visible del sistema:</strong></label>
+                                <input type="text" class="form-control" asp-for="NombreSistema" maxlength="120" placeholder="Ej. Amigos de cuatro patas" />
+                                <small class="text-muted">Se mostrará en el título del sitio, barra superior y pie de página. Asi como en correos y otras funcionalidades</small>
+                            </div>
+
+                            <h5 class="text-primary mt-4"><i class="bi bi-images"></i> Imágenes del Sistema</h5>
+                            <div class="row">
+                                <!-- Logo -->
+                                <div class="col-md-6">
+                                    <label class="form-label"><strong>Logo actual:</strong></label><br />
+                                    @if (!string.IsNullOrEmpty(Model.LogoNavbar))
+                                    {
+                                        <img src="~/img/Logos/@Model.LogoNavbar" alt="Logo actual" class="img-thumbnail mb-2" style="max-height: 80px;" />
+                                    }
+                                    <div class="mb-3">
+                                        <input asp-for="LogoFile" type="file" class="form-control" accept="image/*" />
+                                        <small class="text-muted">El logo aparece en el menú superior y documentos PDF.</small>
+                                    </div>
+                                </div>
+
+                                <!-- Favicon -->
+                                <div class="col-md-6">
+                                    <label class="form-label"><strong>Favicon actual:</strong></label><br />
+                                    @if (!string.IsNullOrEmpty(Model.FaviconRuta))
+                                    {
+                                        <img src="~/@Model.FaviconRuta" alt="Favicon actual" class="img-thumbnail mb-2" style="height: 80px;" />
+                                    }
+                                    <div class="mb-3">
+                                        <input type="file" class="form-control" name="FaviconFile" accept="image/x-icon, image/png" />
+                                        <small class="text-muted">Formato recomendado: .ico o .png (32x32px).</small>
+                                    </div>
+                                </div>
+
+                                <!-- Fondo pantalla Login -->
+                                <h5 class="text-primary mt-4"><i class="bi bi-image"></i> Fondo de la pantalla de login</h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="form-label"><strong>Fondo actual:</strong></label><br />
+                                        <img src="~/img/Fondos/@(Model.FondoLoginRuta ?? "fondo.png")" class="img-fluid rounded border" style="max-height:180px" alt="Fondo de login" />
+                                        <div class="form-text">Archivo actual: @(Model.FondoLoginRuta ?? "fondo.png")</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label"><strong>Subir nuevo fondo:</strong></label>
+                                        <input asp-for="FondoLoginFile" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+                                        <small class="text-muted">Recomendado 1920x1080 o superior. Formatos: JPG/PNG/WEBP.</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Otros Ajustes -->
+@*                     <div class="tab-pane fade" id="otros">
+                        <div class="card shadow-sm p-3">
+                            <h5><i class="bi bi-clock-history text-primary"></i> Configuración de Comisiones</h5>
+
+                            <!-- Configuración de tiempo de anticipación -->
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="chkTiempoAnticipacion" asp-for="HabilitarAnticipacionComision">
+                                <label class="form-check-label"><strong>Habilitar tiempo mínimo de anticipación</strong></label>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Horas mínimas de anticipación:</strong></label>
+                                <input type="number" class="form-control" asp-for="TiempoAnticipacionComision" id="txtTiempoAnticipacion" min="1">
+                            </div>
+
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="chkCancelacionAutomatica" asp-for="HabilitarCancelacionAutomatica">
+                                <label class="form-check-label"><strong>Habilitar cancelación automática</strong></label>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Tiempo en minutos para cancelar automáticamente:</strong></label>
+                                <input type="number" class="form-control" asp-for="CancelacionAutomaticaMinutos" id="txtCancelacionAutomatica" min="1">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    <strong>Días para archivar comisiones finalizadas o no ejecutadas:</strong>
+                                </label>
+                                <input type="number" class="form-control" asp-for="DiasArchivoComisiones" min="1" required />
+                                <small class="text-muted">Después de este plazo, las comisiones finalizadas o no ejecutadas serán archivadas automáticamente.</small>
+                            </div>
+                        </div>
+                    </div> *@
+
+                    <!-- Pestaña Soporte -->
+                    <div class="tab-pane fade" id="soporte">
+                        <div class="card shadow-sm p-3">
+                            <h5 class="text-primary mb-3"><i class="bi bi-headset"></i> Datos de Contacto de Soporte</h5>
+
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Correo de Soporte:</strong></label>
+                                <input type="email" class="form-control" asp-for="CorreoSoporte" placeholder="soporte@institucion.gob.gt" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Teléfono:</strong></label>
+                                <input type="text" class="form-control" asp-for="TelefonoSoporte" placeholder="+(502) 1234-5678" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Extensión (opcional):</strong></label>
+                                <input type="text" class="form-control" asp-for="ExtensionSoporte" placeholder="123" />
+                            </div>
+
+                            <div class="alert alert-info mt-4">
+                                <i class="bi bi-info-circle-fill"></i> Esta información será visible en las páginas <strong>Versión</strong> y <strong>Acerca de</strong> del sistema.
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Configuración de correo -->
+                    <div class="tab-pane fade" id="correo">
+                        <div class="card shadow-sm p-3">
+                            <h5 class="text-primary mb-3"><i class="bi bi-envelope-at-fill"></i> Configuración del Servicio de Correo</h5>
+
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Correo de envío (remitente):</strong></label>
+                                <input type="email" class="form-control" asp-for="CorreoSistema" placeholder="ej. notificaciones@institucion.gob.gt" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Contraseña / clave de aplicación:</strong></label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" asp-for="ClaveAppCorreo" id="claveCorreo" placeholder="Clave del correo">
+                                    <button type="button" class="btn btn-primary" onclick="toggleClave()">
+                                        <i class="bi bi-eye-slash" id="iconClave"></i>
+                                    </button>
+                                </div>
+                                <small class="form-text text-muted">Usa una contraseña de aplicación si estás utilizando Gmail u Outlook con 2FA.</small>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label"><strong>Servidor SMTP:</strong></label>
+                                    <input type="text" class="form-control" asp-for="SmtpServidor" placeholder="smtp.gmail.com o smtp.office365.com" required />
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label class="form-label"><strong>Puerto:</strong></label>
+                                    <input type="number" class="form-control" asp-for="SmtpPuerto" placeholder="587" required />
+                                </div>
+                                <div class="col-md-3 mb-3 d-flex align-items-end">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" asp-for="SmtpSsl" id="chkSslCorreo" />
+                                        <label class="form-check-label" for="chkSslCorreo">
+                                            <strong>Usar SSL</strong>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-info mt-3">
+                                <i class="bi bi-info-circle-fill"></i> Esta configuración determina cómo el sistema enviará correos automáticos (reportes, alertas, notificaciones).
+                            </div>
+
+                            <!-- Botón de prueba SMTP (oculto inicialmente y visible solo al cambiar pestaña) -->
+                            <div class="d-flex justify-content-start mt-4">
+                                <button type="button" class="btn btn-info" onclick="probarConexionCorreo()" id="btnProbarSMTP">
+                                    <i class="bi bi-check-circle"></i> Probar conexión SMTP
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Configuración de seguridad -->
+                    <div class="tab-pane fade" id="seguridad">
+                        <div class="card shadow-sm p-3">
+                            <h5 class="text-primary mb-3"><i class="bi bi-shield-lock-fill"></i> Seguridad del Sistema</h5>
+
+                            <p class="text-muted">
+                                Desde el módulo de <strong>Seguridad</strong> puedes gestionar el acceso al sistema mediante usuarios, roles y permisos.
+                                Esta sección permite controlar qué usuarios pueden ver o modificar cada parte del sistema, así como responder solicitudes de recuperación de contraseña.
+                            </p>
+
+                            <ul class="text-muted small">
+                                <li>👤 Crear y administrar <strong>usuarios</strong></li>
+                                <li>🛡️ Definir y asignar <strong>roles</strong> con permisos predefinidos</li>
+                                <li>🔑 Asignar <strong>permisos específicos</strong> a usuarios según su perfil</li>
+                                <li>📨 Atender <strong>solicitudes de recuperación de acceso</strong></li>
+                            </ul>
+
+                            <div class="d-flex justify-content-end mt-3">
+                                <a href="@Url.Action("Index", "Usuario")" class="btn btn-primary">
+                                    <i class="bi bi-shield-lock"></i> Ir al Módulo de Seguridad
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="d-flex justify-content-end mt-4">
+                    <a href="@Url.Action("Index", "Home")" class="btn btn-secondary me-2">
+                        <i class="bi bi-x-circle"></i> Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-save"></i> Guardar Configuración
+                    </button>
+                </div>
+            </form>
+
+            <!-- Formulario oculto para prueba de conexión -->
+            <form id="formProbarCorreo" method="post" asp-action="ProbarCorreo" style="display:none;">
+                @Html.AntiForgeryToken()
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal resultado -->
+<div class="modal fade" id="modalPruebaCorreo" tabindex="-1" aria-labelledby="modalPruebaCorreoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content shadow-lg">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="modalPruebaCorreoLabel"><i class="bi bi-envelope-check"></i> Resultado de Prueba SMTP</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                @if (TempData["SmtpPruebaExitosa"] != null)
+                {
+                    <div class="alert alert-success mb-3">
+                        <i class="bi bi-check-circle-fill"></i> @TempData["SmtpPruebaExitosa"]
+                    </div>
+                }
+                else if (TempData["SmtpPruebaError"] != null)
+                {
+                    <div class="alert alert-danger mb-3">
+                        <i class="bi bi-exclamation-triangle-fill"></i> @TempData["SmtpPruebaError"]
+                    </div>
+                }
+                <hr class="my-2" />
+                <h6 class="text-muted"><i class="bi bi-gear-wide-connected"></i> Detalles de conexión SMTP</h6>
+                <ul class="list-group list-group-flush small">
+                    <li class="list-group-item"><strong>Servidor:</strong> @TempData["SmtpHost"]</li>
+                    <li class="list-group-item"><strong>Puerto:</strong> @TempData["SmtpPuerto"]</li>
+                    <li class="list-group-item"><strong>SSL:</strong> @TempData["SmtpSsl"]</li>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle"></i> Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ============================
+     1. Activar pestañas manualmente
+     ============================ -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const tabs = document.querySelectorAll("#configTabs a");
+
+        tabs.forEach(tab => {
+            tab.addEventListener("click", function (event) {
+                event.preventDefault();
+
+                // Activar contenido de la pestaña
+                const tabId = this.getAttribute("href");
+                const tabContent = document.querySelector(tabId);
+
+                document.querySelectorAll(".tab-pane").forEach(pane =>
+                    pane.classList.remove("show", "active")
+                );
+                tabContent.classList.add("show", "active");
+
+                // Activar pestaña visualmente
+                tabs.forEach(t => t.classList.remove("active"));
+                this.classList.add("active");
+
+                // Mostrar/ocultar botón SMTP según la pestaña
+                const btnProbarSMTP = document.getElementById("btnProbarSMTP");
+                if (btnProbarSMTP) {
+                    btnProbarSMTP.style.display = (tabId === "#correo") ? "flex" : "none";
+                }
+            });
+        });
+    });
+</script>
+
+<!-- ============================
+     2. Habilitar/deshabilitar inputs según checkboxes
+     ============================ -->
+@* <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const toggleInput = (checkboxId, inputId) => {
+            const checkbox = document.getElementById(checkboxId);
+            const input = document.getElementById(inputId);
+            if (checkbox && input) {
+                input.disabled = !checkbox.checked;
+                checkbox.addEventListener("change", () => {
+                    input.disabled = !checkbox.checked;
+                });
+            }
+        };
+
+        toggleInput("chkTiempoAnticipacion", "txtTiempoAnticipacion");
+        toggleInput("chkCancelacionAutomatica", "txtCancelacionAutomatica");
+    });
+</script> *@
+
+<!-- ============================
+     3. Mostrar/Ocultar contraseña del correo
+     ============================ -->
+<script>
+    function toggleClave() {
+        const input = document.getElementById("claveCorreo");
+        const icon = document.getElementById("iconClave");
+
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.remove("bi-eye-slash");
+            icon.classList.add("bi-eye");
+        } else {
+            input.type = "password";
+            icon.classList.add("bi-eye-slash");
+            icon.classList.remove("bi-eye");
+        }
+    }
+</script>
+
+<!-- ============================
+     4. Enviar formulario para probar SMTP
+     ============================ -->
+<script>
+    function probarConexionCorreo() {
+        document.getElementById('formProbarCorreo').submit();
+    }
+</script>
+
+<!-- ============================
+     5. Mostrar modal de resultado SMTP (si aplica)
+     ============================ -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const smtpSuccess = '@TempData["SmtpPruebaExitosa"]';
+        const smtpError = '@TempData["SmtpPruebaError"]';
+        const modal = document.getElementById('modalPruebaCorreo');
+        const btnProbarSMTP = document.getElementById("btnProbarSMTP");
+
+        if ((smtpSuccess || smtpError) && modal) {
+            const bootstrapModal = new bootstrap.Modal(modal);
+            bootstrapModal.show();
+
+            // Activar pestaña de correo
+            const correoTab = document.querySelector('#correo-tab');
+            if (correoTab) correoTab.click();
+
+            // Mostrar botón de prueba SMTP si existe
+            if (btnProbarSMTP) btnProbarSMTP.style.display = "flex";
+        }
+    });
+</script>
+
+
+
+

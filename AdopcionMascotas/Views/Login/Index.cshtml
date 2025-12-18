@@ -1,0 +1,158 @@
+﻿@{
+    Layout = "_LoginLayout";
+    ViewData["Title"] = "Inicio de Sesión";
+}
+
+@if (TempData["IntentoFallido"] != null)
+{
+    <script>
+        const maxIntentos = 3;
+        const bloqueoMinutos = 3;
+
+        const ahora = new Date().getTime();
+        let data = JSON.parse(localStorage.getItem("bloqueoLogin")) || { intentos: 0, bloqueadoHasta: 0 };
+
+        data.intentos++;
+        if (data.intentos >= maxIntentos) {
+            data.bloqueadoHasta = ahora + bloqueoMinutos * 60 * 1000;
+        }
+
+        localStorage.setItem("bloqueoLogin", JSON.stringify(data));
+    </script>
+}
+
+<div class="container-fluid d-flex justify-content-center align-items-center min-vh-100 px-3">
+    <div class="card login-card p-4" style="width: 100%; max-width: 420px;">
+
+        <!-- Logo institucional -->
+        <div class="text-center mb-4">
+            <img src="~/favicon.png" alt="Logo del sistema" style="max-height: 200px;" class="img-fluid" />
+        </div>
+
+        <!-- Título -->
+        <h5 class="text-center text-primary mb-3">
+            <i class="bi bi-box-arrow-in-right"></i> Inicio de Sesión
+        </h5>
+
+        <!-- Mensajes -->
+        @if (TempData["Error"] != null)
+        {
+            <div id="alerta-error" class="alert alert-danger">
+                <i class="bi bi-exclamation-triangle-fill"></i> @TempData["Error"]
+            </div>
+        }
+        @if (TempData["Success"] != null)
+        {
+            <div id="alerta-exito" class="alert alert-success">
+                <i class="bi bi-check-circle-fill"></i> @TempData["Success"]
+            </div>
+        }
+        @if (TempData["Bloqueado"] != null)
+        {
+            <div id="alerta-bloqueado" class="alert alert-warning">
+                <i class="bi bi-lock-fill"></i> @TempData["Bloqueado"]
+            </div>
+        }
+
+        <!-- Formulario -->
+        <form method="post" asp-antiforgery="true">
+            <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+
+            <div class="mb-4">
+                <label for="usuario" class="form-label">Usuario</label>
+                <input type="text" name="usuario" id="usuario" class="form-control" required autofocus />
+            </div>
+
+            <div class="mb-4">
+                <label for="clave" class="form-label">Contraseña</label>
+                <input type="password" name="clave" id="clave" class="form-control" required />
+            </div>
+
+            <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-primary" id="btnLogin">
+                    <i class="bi bi-box-arrow-in-right"></i> Ingresar
+                </button>
+                <p id="mensajeBloqueo" class="text-danger mt-2"></p>
+            </div>
+        </form>
+
+        <!-- Acciones extra -->
+        <div class="d-grid mt-2">
+            <!-- Botón: Regresar al inicio público -->
+            <a asp-controller="Public" asp-action="Index" class="btn btn-outline-secondary">
+                <i class="bi bi-house-door"></i> Regresar al inicio
+            </a>
+        </div>
+
+        <!-- Enlace de recuperación -->
+        <div class="text-center mt-3">
+            <a asp-controller="Recuperar" asp-action="Index" class="text-decoration-none small">
+                <i class="bi bi-question-circle"></i> ¿Olvidó su contraseña?
+            </a>
+        </div>
+
+        <!-- Registrar usuario -->
+        <div class="text-center mt-3">
+            ¿No tiene cuenta?
+            <a asp-controller="Usuario" asp-action="Registrar" class="text-decoration-none">
+                <strong>Regístrese aquí</strong>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const maxIntentos = 3;
+        const bloqueoMinutos = 3;
+
+        function verificarBloqueo() {
+            const data = JSON.parse(localStorage.getItem("bloqueoLogin"));
+            const ahora = new Date().getTime();
+
+            if (data && data.intentos >= maxIntentos) {
+                if (ahora < data.bloqueadoHasta) {
+                    document.getElementById("btnLogin").disabled = true;
+                    const segundosRestantes = Math.ceil((data.bloqueadoHasta - ahora) / 1000);
+                    document.getElementById("mensajeBloqueo").innerText =
+                        `Demasiados intentos fallidos. Espere ${segundosRestantes} segundos...`;
+                    setTimeout(verificarBloqueo, 1000); // actualiza cada segundo
+                } else {
+                    localStorage.removeItem("bloqueoLogin");
+                    document.getElementById("btnLogin").disabled = false;
+                    document.getElementById("mensajeBloqueo").innerText = "";
+                }
+            }
+        }
+
+        // Ejecutar al cargar la página
+        verificarBloqueo();
+    </script>
+
+    <script>
+        setTimeout(() => {
+            const alertaError = document.getElementById('alerta-error');
+            const alertaExito = document.getElementById('alerta-exito');
+            const alertaBloqueado = document.getElementById('alerta-bloqueado');
+
+            if (alertaError) {
+                alertaError.style.transition = "opacity 0.5s ease-out";
+                alertaError.style.opacity = 0;
+                setTimeout(() => alertaError.remove(), 500);
+            }
+
+            if (alertaExito) {
+                alertaExito.style.transition = "opacity 0.5s ease-out";
+                alertaExito.style.opacity = 0;
+                setTimeout(() => alertaExito.remove(), 500);
+            }
+
+            if (alertaBloqueado) {
+                alertaBloqueado.style.transition = "opacity 0.5s ease-out";
+                alertaBloqueado.style.opacity = 0;
+                setTimeout(() => alertaBloqueado.remove(), 500);
+            }
+        }, 5000);
+    </script>
+}

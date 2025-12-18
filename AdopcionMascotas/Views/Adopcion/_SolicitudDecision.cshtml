@@ -1,0 +1,30 @@
+﻿@using AdopcionMascotas.Models
+@model SolicitudAdopcion
+
+@if (Model.Estado == EstadoSolicitud.Pendiente)
+{
+    <form asp-controller="Adopcion" asp-action="Decidir" method="post" class="d-inline">
+        <input type="hidden" name="idSolicitud" value="@Model.Id" />
+        <input type="hidden" name="decision" value="aprobar" />
+        <button class="btn btn-success btn-sm"><i class="bi bi-check2 me-1"></i> Aprobar</button>
+    </form>
+
+    <form asp-controller="Adopcion" asp-action="Decidir" method="post" class="d-inline ms-1">
+        <input type="hidden" name="idSolicitud" value="@Model.Id" />
+        <input type="hidden" name="decision" value="rechazar" />
+        <button class="btn btn-outline-danger btn-sm"><i class="bi bi-x me-1"></i> Rechazar</button>
+    </form>
+
+    <form asp-controller="Adopcion" asp-action="Decidir" method="post" class="d-inline ms-1">
+        <input type="hidden" name="idSolicitud" value="@Model.Id" />
+        <input type="hidden" name="decision" value="cancelar" />
+        <button class="btn btn-outline-secondary btn-sm"><i class="bi bi-slash-circle me-1"></i> Cancelar</button>
+    </form>
+}
+@if (Model.Estado == EstadoSolicitud.Aprobada)
+{
+    <form asp-controller="Adopcion" asp-action="Finalizar" method="post" class="d-inline ms-1">
+        <input type="hidden" name="idSolicitud" value="@Model.Id" />
+        <button class="btn btn-primary btn-sm"><i class="bi bi-heart-fill me-1"></i> Finalizar adopción</button>
+    </form>
+}

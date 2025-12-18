@@ -1,0 +1,58 @@
+﻿/* Estilo para el Hero */
+.hero-landing {
+    min-height: 55vh; /* Hacemos el héroe más alto */
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+}
+
+/* Capa de color (Overlay) sobre la imagen del Hero */
+.hero-landing::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Verde amigable semitransparente para calidez */
+   /* background-color: rgba(76, 175, 80, 0.45);*/
+    z-index: 2;
+}
+
+/* Sombra de texto más fuerte */
+.text-shadow-large {
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* El contenido del Hero debe estar encima de la capa de color */
+.hero-landing .container {
+    position: relative; /* <- necesario para que z-index funcione */
+    z-index: 3;
+}
+
+/* Estilos para las tarjetas de acción (Cómo puedes ayudar) */
+.action-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 12px !important;
+}
+
+    .action-card:hover {
+        transform: translateY(-5px); /* Efecto al pasar el ratón */
+        box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+    }
+
+/* Estilo para los testimonios */
+.blockquote-pet {
+    border-left: 5px solid var(--bs-primary); /* Una línea de color */
+}

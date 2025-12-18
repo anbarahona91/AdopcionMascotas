@@ -1,0 +1,133 @@
+﻿@using AdopcionMascotas.Models
+@model SolicitudAdopcion
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = $"Solicitud #{Model.Id}";
+    bool puedeGestionar = (bool?)ViewBag.PuedeGestionar == true;
+    bool esAdoptanteDueno = (bool?)ViewBag.EsAdoptanteDueno == true;
+    var seguimientos = (IEnumerable<SeguimientoAdopcion>?)ViewBag.Seguimientos ?? Enumerable.Empty<SeguimientoAdopcion>();
+}
+
+<section class="container py-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h1 class="h4 mb-0">Solicitud #@Model.Id</h1>
+        <div>
+            @await Html.PartialAsync("~/Views/Adopcion/_BadgeEstadoSolicitud.cshtml", Model.Estado)
+        </div>
+    </div>
+
+    @await Html.PartialAsync("~/Views/Adopcion/_AlertsTempData.cshtml")
+
+    <div class="row g-3">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Resumen</h5>
+                    <div class="row small">
+                        <div class="col-md-6">
+                            <div><span class="text-muted">Mascota:</span> @(ViewBag.MascotaNombre ?? $"#{Model.IdMascota}")</div>
+                            <div><span class="text-muted">Refugio:</span> @(ViewBag.RefugioNombre ?? $"#{Model.IdRefugio}")</div>
+                        </div>
+                        <div class="col-md-6">
+                            <div><span class="text-muted">Adoptante:</span> @(ViewBag.AdoptanteNombre ?? $"Usuario #{Model.IdAdoptante}")</div>
+                            <div><span class="text-muted">Creación:</span> @Model.FechaCreacion</div>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.Mensaje))
+                    {
+                        <hr />
+                        <div>
+                            <div class="text-muted fw-semibold mb-1">Mensaje del adoptante</div>
+                            <div>@Model.Mensaje</div>
+                        </div>
+                    }
+
+                    <hr />
+                    <div class="d-flex gap-2">
+                        @if (esAdoptanteDueno && Model.Estado == EstadoSolicitud.Pendiente)
+                        {
+                            @await Html.PartialAsync("~/Views/Adopcion/_SolicitudCancelar.cshtml", Model)
+                        }
+
+                        @if (puedeGestionar)
+                        {
+                            @await Html.PartialAsync("~/Views/Adopcion/_SolicitudDecision.cshtml", Model)
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-3">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <h5 class="card-title mb-0">Seguimientos</h5>
+                        <span class="badge rounded-pill bg-dark">@seguimientos.Count()</span>
+                    </div>
+                    <div class="mt-3">
+                        @await Html.PartialAsync("~/Views/Adopcion/_Seguimientos.cshtml", seguimientos)
+                    </div>
+                    @if (puedeGestionar)
+                    {
+                        <hr />
+                        <div class="mt-3">
+                            <h6 class="mb-2">Programar seguimiento</h6>
+                            @* Formulario inline para crear seguimiento *@
+                            <form asp-controller="Adopcion" asp-action="SeguimientoCrear" method="post" class="row g-2">
+                                <input type="hidden" name="idSolicitud" value="@Model.Id" />
+                                <div class="col-md-3">
+                                    <select name="tipo" class="form-select" required>
+                                        <option value="Llamada">Llamada</option>
+                                        <option value="Visita">Visita</option>
+                                        <option value="Mensajeria">Mensajería</option>
+                                        <option value="Email">Email</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="date" name="fecha" class="form-control" required />
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="text" name="notas" class="form-control" placeholder="Notas" maxlength="1000" />
+                                </div>
+                                <div class="col-md-2">
+                                    <button class="btn btn-primary w-100">Programar</button>
+                                </div>
+                            </form>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Acciones rápidas</h6>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="mb-1">• Ver ficha de la mascota (pendiente enlazar)</li>
+                        <li class="mb-1">• Contactar adoptante (pendiente)</li>
+                        <li class="mb-1">• Exportar solicitud (pendiente)</li>
+                    </ul>
+                </div>
+            </div>
+
+            @if (puedeGestionar && Model.Estado == EstadoSolicitud.Aprobada)
+            {
+                <div class="card border-0 shadow-sm mt-3">
+                    <div class="card-body">
+                        <h6 class="mb-2">Finalizar adopción</h6>
+                        <form asp-action="Finalizar" method="post">
+                            <input type="hidden" name="idSolicitud" value="@Model.Id" />
+                            <div class="mb-2">
+                                <textarea name="observacion" class="form-control" rows="3" placeholder="Observación (opcional)" maxlength="1000"></textarea>
+                            </div>
+                            <button class="btn btn-success w-100">
+                                <i class="bi bi-heart-fill me-1"></i> Finalizar adopción
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

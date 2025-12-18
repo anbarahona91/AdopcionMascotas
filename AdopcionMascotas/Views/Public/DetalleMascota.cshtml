@@ -1,0 +1,137 @@
+﻿@model AdopcionMascotas.Models.ViewModels.MascotaDetalleViewModel
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = $"{Model.Nombre} en adopción | {Model.Especie} • {Model.EdadTexto}";
+    var metaDesc = $"{Model.Nombre} • {Model.Especie}" +
+                   $"{(string.IsNullOrWhiteSpace(Model.Raza) ? "" : " • " + Model.Raza)} • {Model.EdadTexto}";
+}
+
+<section class="container py-5">
+    <div class="row g-4">
+        <!-- Imagen principal -->
+        <div class="col-12 col-lg-6">
+            <div class="card shadow-sm">
+                <img id="mainPhoto" src="@Model.FotoUrl" class="card-img-top gallery-main" alt="@Model.Nombre" />
+            </div>
+        </div>
+
+        <!-- Datos -->
+        <div class="col-12 col-lg-6">
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <h1 class="h3 mb-0">@Model.Nombre</h1>
+                <span class="badge @(
+                      Model.EstadoAdopcion.ToUpper() == "ADOPTADO" ? "bg-secondary" :
+                      Model.EstadoAdopcion.ToUpper() == "RESERVADO" ? "bg-warning" :
+                      Model.EstadoAdopcion.ToUpper() == "EN_PROCESO" ? "bg-info" : "bg-success"
+                                )">
+                    @Model.EstadoAdopcion
+                </span>
+            </div>
+
+            <div class="text-muted mb-3">
+                @Model.Especie
+                @if (!string.IsNullOrWhiteSpace(Model.Raza))
+                {
+                    @($" • {Model.Raza}")
+                }
+                • @Model.EdadTexto
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Temperamento))
+            {
+                <p class="mb-4">@Model.Temperamento</p>
+            }
+
+            <div class="row g-2 mb-4">
+                <div class="col-6 col-md-4">
+                    <div class="badge bg-light text-dark w-100 fact-chip">
+                        Sexo: @(Model.Sexo == "M" ? "Macho" : (Model.Sexo == "F" ? "Hembra" : Model.Sexo))
+                    </div>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(Model.Tamano))
+                {
+                    <div class="col-6 col-md-4">
+                        <div class="badge bg-light text-dark w-100 fact-chip">Tamaño: @Model.Tamano</div>
+                    </div>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.Color))
+                {
+                    <div class="col-6 col-md-4">
+                        <div class="badge bg-light text-dark w-100 fact-chip">Color: @Model.Color</div>
+                    </div>
+                }
+                @if (Model.PesoKg.HasValue)
+                {
+                    <div class="col-6 col-md-4">
+                        <div class="badge bg-light text-dark w-100 fact-chip">Peso: @Model.PesoKg kg</div>
+                    </div>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.Ubicacion))
+                {
+                    <div class="col-6 col-md-6">
+                        <div class="badge bg-light text-dark w-100 fact-chip">Ubicación: @Model.Ubicacion</div>
+                    </div>
+                }
+                <div class="col-6 col-md-6">
+                    <div class="badge bg-light text-dark w-100 fact-chip">Ingreso: @Model.FechaIngreso</div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <div class="mb-2"><span class="badge-dot bg-success"></span> Salud</div>
+                <ul class="list-unstyled small">
+                    <li>• Esterilizado: @(Model.Esterilizado ? "Sí" : "No")</li>
+                    <li>• Vacunado: @(Model.Vacunado ? "Sí" : "No")</li>
+                    <li>• Desparasitado: @(Model.Desparasitado ? "Sí" : "No")</li>
+                    @if (!string.IsNullOrWhiteSpace(Model.Microchip))
+                    {
+                        <li>• Microchip: @Model.Microchip</li>
+                    }
+                </ul>
+            </div>
+
+            <div class="d-grid gap-2">
+                @{
+                    ViewData["IdMascota"] = Model.Id;
+                    ViewData["IdRefugio"] = Model.IdRefugio;
+                    ViewData["EstadoAdopcion"] = Model.EstadoAdopcion ?? "DISPONIBLE";
+                }
+                @await Html.PartialAsync("~/Views/Adopcion/_BotonAdoptar.cshtml")
+
+
+                <a class="btn btn-outline-secondary" href="/adopta">← Volver a Adopta</a>
+            </div>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Descripcion))
+    {
+        <hr class="my-5" />
+        <div class="row">
+            <div class="col-12 col-lg-8">
+                <h2 class="h5 mb-3">Conoce la historia de @Model.Nombre</h2>
+                <div class="mb-0">@Html.Raw(Model.Descripcion)</div>
+            </div>
+            <div class="col-12 col-lg-4">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h3 class="h6">Información</h3>
+                        <div class="small text-muted">Fecha de ingreso: @Model.FechaIngreso</div>
+                        @if (!string.IsNullOrWhiteSpace(Model.Ubicacion))
+                        {
+                            <div class="small text-muted mt-2">Ubicación: @Model.Ubicacion</div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</section>
+
+@section Scripts {
+    <script>
+        document.getElementById('mainPhoto')?.addEventListener('error', function () {
+            this.src = '/img/Ilustraciones/imagenDefault.png';
+        });
+    </script>
+}

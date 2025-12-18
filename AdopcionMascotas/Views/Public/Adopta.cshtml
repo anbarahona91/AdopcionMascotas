@@ -1,0 +1,243 @@
+﻿@model IEnumerable<AdopcionMascotas.Models.ViewModels.MascotaDestacadaDto>
+@using System.Text.Encodings.Web
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Adopta";
+    var total = Model?.Count() ?? 0;
+    Func<object?, string> Safe = v => v?.ToString() ?? "";
+}
+
+<section class="bg-dark text-white position-relative overflow-hidden">
+    <div class="container py-5 py-lg-6 position-relative">
+        <nav class="mb-3" aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-dark m-0">
+                <li class="breadcrumb-item"><a class="link-light" href="/">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Adopta</li>
+            </ol>
+        </nav>
+
+        <div class="d-flex flex-column flex-lg-row align-items-lg-end gap-3">
+            <div class="flex-grow-1">
+                <h1 class="display-5 fw-bold mb-2">Mascotas en adopción</h1>
+                <p class="lead mb-0 opacity-75">Encuentra a tu nuevo mejor amigo.</p>
+            </div>
+            <div class="text-lg-end">
+                <span class="badge bg-success-subtle text-success fs-6 px-3 py-2">
+                    <i class="bi bi-paw"></i> Disponibles: <strong>@total</strong>
+                </span>
+            </div>
+        </div>
+    </div>
+    <div class="hero-wave position-absolute bottom-0 start-0 w-100" style="height:20px;background:linear-gradient(180deg, transparent, rgba(0,0,0,.2));"></div>
+</section>
+
+<section class="container py-4" id="filtros">
+    <!-- Filtros: usando SOLO campos del DTO -->
+    <form class="card shadow-sm border-0 mb-4" method="get" action="/adopta" id="frmFiltros" role="search" aria-label="Filtrar mascotas">
+        <div class="card-body">
+            <div class="row g-3 align-items-end">
+                <div class="col-12 col-md-6">
+                    <label class="form-label">Búsqueda</label>
+                    <input name="q" id="q" type="search" class="form-control" placeholder="Nombre, temperamento o edad (p. ej. 2 años)..." />
+                </div>
+                <div class="col-6 col-md-3">
+                    <label class="form-label">Especie</label>
+                    <select name="especie" id="especie" class="form-select">
+                        <option value="">Todas</option>
+                        <option>Perro</option>
+                        <option>Gato</option>
+                        <option>Otro</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-3">
+                    <label class="form-label">Ordenar</label>
+                    <select name="sort" id="sort" class="form-select">
+                        <option value="recientes">Más recientes</option>
+                        <option value="nombre">Nombre (A–Z)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-3">
+                <div class="btn-group" role="group" aria-label="Vista">
+                    <button type="button" class="btn btn-outline-secondary active" id="btnVistaGrid" title="Vista de cuadrícula">
+                        <i class="bi bi-grid-3x3-gap"></i>
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" id="btnVistaLista" title="Vista de lista">
+                        <i class="bi bi-list-task"></i>
+                    </button>
+                </div>
+                <button class="btn btn-success" type="submit"><i class="bi bi-funnel"></i> Aplicar filtros</button>
+                <button class="btn btn-outline-secondary" type="reset" id="btnLimpiar"><i class="bi bi-x-circle"></i> Limpiar</button>
+
+                <div class="ms-auto small text-muted">
+                    <i class="bi bi-info-circle"></i> Filtros client-side sobre el listado actual.
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <!-- Resultado -->
+    <div id="resultado" class="row g-4" itemscope itemtype="https://schema.org/ItemList" data-total="@total">
+        <meta itemprop="numberOfItems" content="@total" />
+        @if (Model?.Any() == true)
+        {
+            var index = 0;
+            foreach (var m in Model)
+            {
+                var id = Safe(m?.Id);
+                var nombre = Safe(m?.Nombre);
+                var especie = Safe(m?.Especie);
+                var edadTexto = Safe(m?.EdadTexto);
+                var temperamento = Safe(m?.Temperamento);
+
+                <div class="col-12 col-sm-6 col-lg-3 tarjeta-mascota"
+                     id="@id"
+                     data-nombre="@nombre"
+                     data-especie="@especie"
+                     data-edadtexto="@edadTexto"
+                     data-temperamento="@temperamento"
+                     itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                    <meta itemprop="position" content="@(index + 1)" />
+                    @Html.Partial("_MascotaCard", m)
+                </div>
+
+                index++;
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="card border-0 shadow-sm text-center p-5">
+                    <div class="mx-auto mb-3" style="width:72px;height:72px;">
+                        <i class="bi bi-emoji-frown display-5 text-muted"></i>
+                    </div>
+                    <h2 class="h4 mb-2">No hay mascotas disponibles por ahora</h2>
+                    <p class="text-muted mb-4">Vuelve pronto o conoce cómo apoyar como hogar temporal, voluntariado o donación.</p>
+                    <div class="d-flex justify-content-center gap-2 flex-wrap">
+                        <a class="btn btn-success" href="/adopcion/como-adoptar"><i class="bi bi-heart"></i> Cómo adoptar</a>
+                        <a class="btn btn-outline-primary" href="/apoya/voluntariado"><i class="bi bi-people"></i> Voluntariado</a>
+                        <a class="btn btn-outline-warning" href="/apoya/donar"><i class="bi bi-gift"></i> Donar</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Paginación (placeholder) -->
+    <nav class="mt-4" aria-label="Paginación de mascotas">
+        <ul class="pagination justify-content-center">
+            <li class="page-item disabled"><span class="page-link">Anterior</span></li>
+            <li class="page-item active"><span class="page-link">1</span></li>
+            <li class="page-item"><a class="page-link" href="?page=2">2</a></li>
+            <li class="page-item"><a class="page-link" href="?page=3">3</a></li>
+            <li class="page-item"><a class="page-link" href="?page=2">Siguiente</a></li>
+        </ul>
+    </nav>
+</section>
+
+@section Scripts {
+    <script>
+        // Vista grid/lista
+        const cont = document.getElementById('resultado');
+        const btnGrid = document.getElementById('btnVistaGrid');
+        const btnLista = document.getElementById('btnVistaLista');
+        const setVista = (modo) => {
+            if (modo === 'lista') {
+                cont.classList.add('vista-lista');
+                btnLista.classList.add('active');
+                btnGrid.classList.remove('active');
+            } else {
+                cont.classList.remove('vista-lista');
+                btnGrid.classList.add('active');
+                btnLista.classList.remove('active');
+            }
+            localStorage.setItem('adopta_vista', modo);
+        };
+        btnGrid?.addEventListener('click', () => setVista('grid'));
+        btnLista?.addEventListener('click', () => setVista('lista'));
+        setVista(localStorage.getItem('adopta_vista') || 'grid');
+
+        // Filtros client-side (solo con campos del DTO)
+        const q = document.getElementById('q');
+        const selEspecie = document.getElementById('especie');
+        const selSort = document.getElementById('sort');
+        const tarjetas = Array.from(document.querySelectorAll('.tarjeta-mascota'));
+        const normaliza = s => (s || '').toString().trim().toLowerCase();
+
+        const aplicaFiltros = () => {
+            const texto = normaliza(q?.value);
+            const especie = normaliza(selEspecie?.value);
+            let visibles = 0;
+
+            tarjetas.forEach(el => {
+                const d = el.dataset;
+                const hayTexto = !texto
+                    || normaliza(d.nombre).includes(texto)
+                    || normaliza(d.temperamento).includes(texto)
+                    || normaliza(d.edadtexto).includes(texto);
+                const hayEspecie = !especie || normaliza(d.especie) === especie;
+
+                const show = hayTexto && hayEspecie;
+                el.style.display = show ? '' : 'none';
+                if (show) visibles++;
+            });
+
+            document.querySelector('#resultado')?.setAttribute('data-total', visibles);
+        };
+
+        const ordenar = () => {
+            const modo = selSort?.value || 'recientes';
+            const lista = document.getElementById('resultado');
+            const vivos = tarjetas.filter(t => t.style.display !== 'none');
+
+            vivos.sort((a, b) => {
+                if (modo === 'nombre') {
+                    return normaliza(a.dataset.nombre).localeCompare(normaliza(b.dataset.nombre));
+                }
+                return 0; // 'recientes' mantiene el orden actual
+            });
+
+            vivos.forEach(el => lista.appendChild(el));
+        };
+
+        ['input', 'change'].forEach(evt => {
+            q?.addEventListener(evt, () => { aplicaFiltros(); ordenar(); });
+            selEspecie?.addEventListener(evt, () => { aplicaFiltros(); ordenar(); });
+            selSort?.addEventListener(evt, ordenar);
+        });
+
+        document.getElementById('btnLimpiar')?.addEventListener('click', () => {
+            setTimeout(() => { aplicaFiltros(); ordenar(); }, 0);
+        });
+
+        aplicaFiltros(); ordenar();
+    </script>
+}
+
+
+
+@* JSON-LD (usa la opción de “@@” para no chocar con Razor) *@
+<script type="application/ld+json">
+    {
+      "@@context":"https://schema.org",
+      "@@type":"CollectionPage",
+      "name":"Adopta - Mascotas en adopción",
+      "mainEntity":{
+        "@@type":"ItemList",
+        "numberOfItems": @total,
+        "itemListElement":[
+          @if (Model?.Any() == true)
+        {
+                  var idx = 0;
+                  foreach (var m in Model)
+                {
+                          var nombreJson = JavaScriptEncoder.Default.Encode(m?.Nombre ?? "");
+                          @:{"@@type":"ListItem","position":@(idx + 1),"name":"@nombreJson"}@(idx < Model.Count() - 1 ? "," : "")
+                          idx++;
+                  }
+          }
+        ]
+      }
+    }
+</script>

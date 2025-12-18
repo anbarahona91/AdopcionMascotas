@@ -1,0 +1,19 @@
+﻿@model AdopcionMascotas.Models.ViewModels.MascotaDestacadaDto
+<div class="card h-100 shadow-sm mascota-card">
+    <img src="@Model.FotoUrl" class="card-img-top object-fit-cover" alt="@Model.Nombre" style="height:190px;">
+    <div class="card-body">
+        <h5 class="card-title mb-1">@Model.Nombre</h5>
+        <div class="small text-muted mb-2">@Model.Especie • @Model.EdadTexto</div>
+        @if (!string.IsNullOrWhiteSpace(Model.Temperamento))
+        {
+            <p class="card-text mb-3">@Model.Temperamento</p>
+        }
+        <a asp-controller="Public"
+           asp-action="DetalleMascota"
+           asp-route-id="@Model.Id"
+           class="btn btn-outline-primary w-100">
+            Ver más
+        </a>
+
+    </div>
+</div>

@@ -1,0 +1,156 @@
+/* site.css */
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+a.navbar-brand {
+    white-space: normal;
+    text-align: center;
+    word-break: break-all;
+}
+
+a {
+    color: #0077cc;
+}
+
+.btn-primary {
+    color: #fff;
+    background-color: #1b6ec2;
+    border-color: #1861ac;
+}
+
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+    color: #fff;
+    background-color: #1b6ec2;
+    border-color: #1861ac;
+}
+
+.border-top {
+    border-top: 1px solid #e5e5e5;
+}
+
+.border-bottom {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.box-shadow {
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+button.accept-policy {
+    font-size: 1rem;
+    line-height: inherit;
+}
+
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+.hero-landing {
+    min-height: 420px;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.75); /* coherente con tu login */
+}
+
+.text-shadow {
+    text-shadow: 0 2px 12px rgba(0,0,0,.35);
+}
+
+.action-card:hover {
+    transform: translateY(-2px);
+    transition: .2s ease;
+}
+
+.mascota-card img {
+    border-top-left-radius: .75rem;
+    border-top-right-radius: .75rem;
+}
+
+/* ============================
+   Ajustes del Layout Público
+   (igual al navbar del ejemplo)
+   ============================ */
+
+/* Navbar claro, delgado, con borde y sombra ligera */
+.navbar-public {
+    padding-top: .25rem; /* Delgadito */
+    padding-bottom: .25rem;
+    min-height: 56px; /* Altura estándar en móviles */
+}
+
+/* A partir de lg un poquito más alto (como el ejemplo tradicional) */
+@media (min-width: 992px) {
+    .navbar-public {
+        min-height: 64px;
+    }
+}
+
+/* Marca y enlaces compactos y legibles */
+.navbar-public .navbar-brand {
+    padding-top: 0;
+    padding-bottom: 0;
+    font-size: 1rem; /* tamaño moderado */
+}
+
+.navbar-public .nav-link {
+    padding-top: .375rem;
+    padding-bottom: .375rem;
+}
+
+/* Logo controlado (igual al ejemplo: max-height:50px en inline,
+   pero dejamos un tope en CSS para vistas pequeñas) */
+.logo-navbar {
+    height: 40px;
+    width: auto;
+}
+
+@media (min-width: 992px) {
+    .logo-navbar {
+        height: 50px;
+    }
+}
+
+/* Si usas un hero arriba, NO hagas sticky ni overlays oscuros:
+   el ejemplo usa navbar normal. Si en alguna vista tenías "sticky-top",
+   ya lo removimos en el layout. Con esto evitas que el hero se tape. */
+
+/* Opcional: enlaces oscuros con ligero cambio en hover (visual del ejemplo) */
+.navbar-public .nav-link.text-dark:hover,
+.navbar-public .nav-link.text-dark:focus {
+    color: #0d6efd; /* azul bootstrap para feedback */
+}
+
+/* Mantén tu resto de estilos globales tal cual */
+
+/* Dashboard polishes */
+.card {
+    border-radius: 1rem;
+}
+
+    .card .card-header {
+        border-bottom: 1px solid rgba(0,0,0,.05);
+    }
+
+.badge.bg-secondary {
+    background-color: #6c757d !important;
+}
+
+

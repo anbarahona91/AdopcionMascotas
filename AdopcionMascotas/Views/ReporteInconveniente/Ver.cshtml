@@ -1,0 +1,85 @@
+﻿@model AdopcionMascotas.Models.ReporteInconveniente
+@{
+    ViewData["Title"] = "Detalle del Reporte";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg mx-auto" style="max-width: 800px;">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0"><i class="bi bi-file-earmark-text-fill"></i> Detalle del Reporte</h5>
+        </div>
+
+        <div class="card-body">
+            <!-- Mensajes -->
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success"><i class="bi bi-check-circle-fill"></i> @TempData["Success"]</div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger"><i class="bi bi-x-circle-fill"></i> @TempData["Error"]</div>
+            }
+
+            <!-- Datos del reporte -->
+            <dl class="row">
+                <dt class="col-sm-4">Categoría:</dt>
+                <dd class="col-sm-8">@Model.Categoria</dd>
+
+                <dt class="col-sm-4">Fecha de reporte:</dt>
+                <dd class="col-sm-8">@Model.FechaReporte.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                <dt class="col-sm-4">Nombre:</dt>
+                <dd class="col-sm-8">@(!Model.EsAnonimo ? Model.Nombre : "<em>Anónimo</em>")</dd>
+
+                <dt class="col-sm-4">Correo:</dt>
+                <dd class="col-sm-8">@(!Model.EsAnonimo ? Model.Correo : "<em>Oculto</em>")</dd>
+
+                <dt class="col-sm-4">Vista del sistema:</dt>
+                <dd class="col-sm-8">
+                    @if (!string.IsNullOrEmpty(Model.UrlVista))
+                    {
+                        <a href="@Model.UrlVista" target="_blank">@Model.UrlVista</a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">No disponible</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-4">Descripción:</dt>
+                <dd class="col-sm-8">@Model.Descripcion</dd>
+            </dl>
+
+            <hr />
+
+            <!-- Formulario para responder -->
+            <form method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label asp-for="Estado" class="form-label"><strong>Estado del reporte:</strong></label>
+                    <select asp-for="Estado" class="form-select" required>
+                        <option>Pendiente</option>
+                        <option>En revisión</option>
+                        <option>Resuelto</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Respuesta" class="form-label"><strong>Respuesta o comentario interno:</strong></label>
+                    <textarea asp-for="Respuesta" class="form-control" rows="4" placeholder="Opcional: puedes registrar observaciones, acciones tomadas o seguimiento realizado."></textarea>
+                </div>
+
+                <div class="d-flex justify-content-end">
+                    <a asp-action="Index" class="btn btn-secondary me-2">
+                        <i class="bi bi-arrow-left-circle"></i> Volver
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save-fill"></i> Guardar cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

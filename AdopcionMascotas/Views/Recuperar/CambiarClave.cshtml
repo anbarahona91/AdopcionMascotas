@@ -1,0 +1,89 @@
+﻿@using AdopcionMascotas.Models.ViewModels.Seguridad
+@model CambiarClaveViewModel
+@{
+    Layout = "_LoginLayout";
+    ViewData["Title"] = "Restablecer Contraseña";
+}
+
+<div class="container-fluid d-flex justify-content-center align-items-center min-vh-100 px-3">
+    <div class="card login-card p-4" style="width: 100%; max-width: 500px;">
+        <h4 class="mb-4 text-primary">
+            <i class="bi bi-key-fill"></i> Restablecer Contraseña
+        </h4>
+
+        <!-- Mensajes -->
+        @if (TempData["Error"] != null)
+        {
+            <div id="alerta-error" class="alert alert-danger">
+                <i class="bi bi-exclamation-triangle-fill"></i> @TempData["Error"]
+            </div>
+        }
+        @if (TempData["Success"] != null)
+        {
+            <div id="alerta-exito" class="alert alert-success">
+                <i class="bi bi-check-circle-fill"></i> @TempData["Success"]
+            </div>
+        }
+
+        <!-- Formulario de cambio de contraseña -->
+        <form asp-action="CambiarClave" method="post" asp-antiforgery="true">
+            <input type="hidden" asp-for="Token" />
+
+            <div class="mb-3">
+                <label asp-for="NuevaClave" class="form-label"></label>
+                <input asp-for="NuevaClave" class="form-control" type="password" required />
+                <span asp-validation-for="NuevaClave" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ConfirmarClave" class="form-label"></label>
+                <input asp-for="ConfirmarClave" class="form-control" type="password" required />
+                <span asp-validation-for="ConfirmarClave" class="text-danger"></span>
+            </div>
+
+            <div class="d-grid mb-2">
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-check-circle"></i> Cambiar Contraseña
+                </button>
+            </div>
+            <div class="d-grid">
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Volver
+                </a>
+            </div>
+        </form>
+
+        <!-- Opcional: mensaje de ayuda -->
+        <div class="text-center mt-3">
+            <p class="mb-2">¿Necesitas más ayuda?</p>
+            <button class="btn btn-outline-danger btn-sm w-auto" data-bs-toggle="modal" data-bs-target="#modalReporteInconveniente">
+                <i class="bi bi-bug-fill"></i> Reportar Problema
+            </button>
+        </div>
+
+        @await Html.PartialAsync("_ReporteInconvenienteModal")
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        setTimeout(() => {
+            const alertaError = document.getElementById('alerta-error');
+            const alertaExito = document.getElementById('alerta-exito');
+
+            if (alertaError) {
+                alertaError.style.transition = "opacity 0.5s ease-out";
+                alertaError.style.opacity = 0;
+                setTimeout(() => alertaError.remove(), 500);
+            }
+
+            if (alertaExito) {
+                alertaExito.style.transition = "opacity 0.5s ease-out";
+                alertaExito.style.opacity = 0;
+                setTimeout(() => alertaExito.remove(), 500);
+            }
+        }, 5000);
+    </script>
+}

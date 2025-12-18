@@ -1,0 +1,14 @@
+﻿@using AdopcionMascotas.Models
+@model EstadoSolicitud
+@{
+    var (cls, txt) = Model switch
+    {
+        EstadoSolicitud.Pendiente => ("bg-warning text-dark", "Pendiente"),
+        EstadoSolicitud.Aprobada => ("bg-info text-dark", "Aprobada"),
+        EstadoSolicitud.Rechazada => ("bg-danger", "Rechazada"),
+        EstadoSolicitud.Cancelada => ("bg-secondary", "Cancelada"),
+        EstadoSolicitud.Finalizada => ("bg-success", "Finalizada"),
+        _ => ("bg-light text-dark", Model.ToString())
+    };
+}
+<span class="badge @cls">@txt</span>

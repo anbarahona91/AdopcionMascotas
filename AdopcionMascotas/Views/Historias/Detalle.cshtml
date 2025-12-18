@@ -1,0 +1,103 @@
+﻿@model AdopcionMascotas.Models.ViewModels.HistoriaPublicaDto
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = Model?.NombreMascota ?? "Historia";
+    var nombre = Model?.NombreMascota ?? "Historia de adopción";
+    var especie = Model?.Especie ?? "Mascota";
+    var adoptante = Model?.AdoptanteNombre;
+    var fecha = Model?.FechaAdopcion?.ToString("MMMM yyyy");
+}
+
+<section class="bg-dark text-white position-relative">
+    <div class="container py-5 py-lg-6">
+        <nav class="mb-3" aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-dark m-0">
+                <li class="breadcrumb-item"><a class="link-light" href="/">Inicio</a></li>
+                <li class="breadcrumb-item"><a class="link-light" href="/historias">Historias felices</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]</li>
+            </ol>
+        </nav>
+
+        <div class="row align-items-center g-4">
+            <div class="col-lg-9">
+                <h1 class="display-5 fw-bold mb-2">@nombre</h1>
+                <p class="lead text-white-50 mb-0">
+                    <span class="badge rounded-pill text-bg-success-subtle"><i class="bi bi-paw"></i> @especie</span>
+                    @if (!string.IsNullOrWhiteSpace(fecha))
+                    {
+                        <span class="badge rounded-pill text-bg-secondary ms-1">@fecha</span>
+                    }
+                </p>
+            </div>
+            <div class="col-lg-3 text-lg-end">
+                <a class="btn btn-success btn-lg" href="/adopta"><i class="bi bi-heart"></i> Adoptar</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <article itemscope itemtype="https://schema.org/CreativeWork">
+        <meta itemprop="name" content="@nombre" />
+        @if (Model?.FechaAdopcion != null)
+        {
+            <meta itemprop="datePublished" content="@Model.FechaAdopcion.Value.ToString("yyyy-MM-dd")" />
+        }
+
+        <!-- Before / After -->
+        <div class="ba-card mb-4">
+            <div class="ba-slider">
+                <img src="@(string.IsNullOrWhiteSpace(Model?.FotoAntesUrl) ? Url.Content("~/img/historias/placeholder_antes.jpg") : Model!.FotoAntesUrl)"
+                     alt="Antes - @nombre" class="ba-img ba-before" loading="lazy"
+                     onerror="this.src='@Url.Content("~/img/historias/placeholder_antes.jpg")'" />
+                <img src="@(string.IsNullOrWhiteSpace(Model?.FotoDespuesUrl) ? Url.Content("~/img/historias/placeholder_despues.jpg") : Model!.FotoDespuesUrl)"
+                     alt="Después - @nombre" class="ba-img ba-after" loading="lazy"
+                     onerror="this.src='@Url.Content("~/img/historias/placeholder_despues.jpg")'" />
+                <input type="range" class="ba-range" min="0" max="100" value="50" aria-label="Comparar antes y después" />
+            </div>
+        </div>
+
+        <!-- Metadatos visibles -->
+        <div class="small text-muted mb-3">
+            @if (!string.IsNullOrWhiteSpace(fecha))
+            {
+                <span><i class="bi bi-calendar-event"></i> @fecha</span>
+            }
+            @if (!string.IsNullOrWhiteSpace(adoptante))
+            {
+                <span class="ms-2"><i class="bi bi-person-heart"></i> @adoptante</span>
+            }
+        </div>
+
+        <!-- Relato -->
+        @if (!string.IsNullOrWhiteSpace(Model?.RelatoHtml))
+        {
+            <div class="prose" itemprop="text">
+                @Html.Raw(Model!.RelatoHtml)
+            </div>
+        }
+        else if (!string.IsNullOrWhiteSpace(Model?.Resumen))
+        {
+            <p class="text-muted">@Model.Resumen</p>
+        }
+
+        <div class="mt-4 d-flex gap-2">
+            <a href="/historias" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Volver</a>
+            <a href="/adopta" class="btn btn-primary"><i class="bi bi-heart"></i> Adoptar</a>
+        </div>
+    </article>
+</section>
+
+@section Scripts {
+    <script>
+        // Slider before/after
+        const slider = document.querySelector('.ba-slider');
+        if (slider){
+            const range = slider.querySelector('.ba-range');
+            const after = slider.querySelector('.ba-after');
+            const update = v => after.style.clipPath = `inset(0 0 0 ${v}%)`;
+            update(50);
+            range.addEventListener('input', e => update(e.target.value));
+        }
+    </script>
+}

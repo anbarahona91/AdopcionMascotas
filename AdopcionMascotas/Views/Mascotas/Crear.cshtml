@@ -1,0 +1,19 @@
+﻿@model AdopcionMascotas.Models.ViewModels.MascotaFormularioViewModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Nueva mascota";
+}
+<h1 class="h3 mb-3">Nueva mascota</h1>
+
+<form asp-action="Crear" method="post" enctype="multipart/form-data" class="card shadow-sm">
+    <div class="card-body">
+        <partial name="_Formulario" model="Model" />
+    </div>
+    <div class="card-footer d-flex gap-2">
+        <a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
+        <button class="btn btn-success"><i class="bi bi-save"></i> Guardar</button>
+    </div>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

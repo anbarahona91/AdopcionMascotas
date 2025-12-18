@@ -1,0 +1,83 @@
+﻿@model AdopcionMascotas.Models.Seguridad.SolicitudRecuperacion
+@{
+    ViewData["Title"] = "Ver Detalle de Solicitud";
+}
+
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="bi bi-person-lines-fill"></i> Detalle de Solicitud</h5>
+    </div>
+    <div class="card-body">
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">@TempData["Error"]</div>
+        }
+
+        <dl class="row">
+            <dt class="col-sm-4">Usuario:</dt>
+            <dd class="col-sm-8">@Model.UsuarioSolicitante</dd>
+
+            <dt class="col-sm-4">Correo de contacto:</dt>
+            <dd class="col-sm-8">@Model.CorreoContacto</dd>
+
+            <dt class="col-sm-4">Mensaje adicional:</dt>
+            <dd class="col-sm-8">@Model.MensajeAdicional</dd>
+
+            <dt class="col-sm-4">Estado actual:</dt>
+            <dd class="col-sm-8">
+                <span class="badge bg-@GetEstadoColor(Model.Estado)">@Model.Estado</span>
+            </dd>
+
+            <dt class="col-sm-4">Fecha de solicitud:</dt>
+            <dd class="col-sm-8">@Model.FechaSolicitud.ToString("dd/MM/yyyy HH:mm")</dd>
+
+            @if (!string.IsNullOrWhiteSpace(Model.AtendidoPor))
+            {
+                <dt class="col-sm-4">Atendido por:</dt>
+                <dd class="col-sm-8">@Model.AtendidoPor</dd>
+
+                <dt class="col-sm-4">Fecha atención:</dt>
+                <dd class="col-sm-8">@Model.FechaAtencion?.ToString("dd/MM/yyyy HH:mm")</dd>
+            }
+        </dl>
+
+        @if (Model.Estado == "Pendiente")
+        {
+            <form method="post" asp-action="Atender">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <div class="mb-3">
+                    <label for="estado" class="form-label">Nuevo Estado:</label>
+                    <select name="nuevoEstado" class="form-select" required>
+                        <option value="">Seleccione...</option>
+                        <option value="Atendida">Atendida</option>
+                        <option value="Rechazada">Rechazada</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="respuesta" class="form-label">Comentario o Respuesta (opcional):</label>
+                    <textarea name="respuesta" class="form-control" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-check-circle"></i> Actualizar Estado
+                </button>
+            </form>
+        }
+        else
+        {
+            <a asp-action="Solicitudes" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+        }
+    </div>
+</div>
+
+@functions {
+    string GetEstadoColor(string estado) => estado switch
+    {
+        "Pendiente" => "warning",
+        "Atendida" => "success",
+        "Rechazada" => "danger",
+        _ => "secondary"
+    };
+}

@@ -1,0 +1,396 @@
+﻿@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Cómo ayudar";
+}
+
+<section class="bg-dark text-white position-relative overflow-hidden">
+    <div class="container py-5 py-lg-6 position-relative">
+        <nav class="mb-3" aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-dark m-0">
+                <li class="breadcrumb-item"><a class="link-light" href="/">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Cómo ayudar</li>
+            </ol>
+        </nav>
+
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold mb-3">¿Cómo puedes ayudar?</h1>
+                <p class="lead text-white-50 mb-4">
+                    Tu apoyo transforma vidas: adopta, dona o participa como voluntario. Cada acción cuenta.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-success btn-lg" href="/adopta"><i class="bi bi-heart-fill"></i> Adoptar</a>
+                    <a class="btn btn-warning btn-lg text-dark" href="#donar"><i class="bi bi-gift-fill"></i> Donar</a>
+                    <a class="btn btn-outline-light btn-lg" href="#voluntariado"><i class="bi bi-people-fill"></i> Voluntariado</a>
+                </div>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <div class="badge bg-success-subtle text-success fs-6 px-3 py-2">
+                    <i class="bi bi-paw"></i> ¡Gracias por apoyar!
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-wave position-absolute bottom-0 start-0 w-100" style="height:20px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.25));"></div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4">
+        <div class="col-12">
+            <p class="mb-0">Elige la opción que más se adapta a ti.</p>
+        </div>
+
+        <!-- Tarjetas de acciones -->
+        <div class="col-12 col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success-subtle text-success mb-3" style="width:48px;height:48px;">
+                        <i class="bi bi-house-heart fs-4"></i>
+                    </div>
+                    <h2 class="h5">Adopta responsablemente</h2>
+                    <p class="text-muted">Dale un hogar a un amigo peludo. Conoce el proceso, requisitos y mascotas disponibles.</p>
+                    <a class="btn btn-success" href="/adopta">Ver mascotas</a>
+                    <a class="btn btn-link" href="/adopcion/como-adoptar">¿Cómo adoptar?</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-warning-subtle text-warning mb-3" style="width:48px;height:48px;">
+                        <i class="bi bi-gift fs-4"></i>
+                    </div>
+                    <h2 class="h5">Dona</h2>
+                    <p class="text-muted">Tu aporte cubre alimento, medicina, insumos y rescates. Puedes donar en dinero o en especie.</p>
+                    <a class="btn btn-warning text-dark" href="#donar">Quiero donar</a>
+                    <a class="btn btn-link" href="/donar">Más opciones</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary mb-3" style="width:48px;height:48px;">
+                        <i class="bi bi-people fs-4"></i>
+                    </div>
+                    <h2 class="h5">Sé voluntario</h2>
+                    <p class="text-muted">Súmate a jornadas de rescate, ferias de adopción, transporte, hogar temporal y más.</p>
+                    <a class="btn btn-primary" href="#voluntariado">Quiero ser voluntario</a>
+                    <a class="btn btn-link" href="/voluntariado">Conoce más</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Donar -->
+<section id="donar" class="bg-light py-5">
+    <div class="container">
+        <div class="d-flex align-items-center gap-2 mb-3">
+            <i class="bi bi-gift-fill fs-3 text-warning"></i>
+            <h2 class="h3 m-0">Formas de donar</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <h3 class="h5">Donar en dinero</h3>
+                        <p class="text-muted">Ayudas a cubrir emergencias, cirugías, esterilizaciones y alimento. ¡Cualquier monto suma!</p>
+
+                        <ul class="list-unstyled small mb-3">
+                            <li class="mb-1"><i class="bi bi-bank"></i> Banco: <strong>Banco Ejemplo</strong></li>
+                            <li class="mb-1"><i class="bi bi-credit-card-2-front"></i> Cuenta Monetaria: <code id="cta-num">000-000000-0</code> <button type="button" class="btn btn-sm btn-outline-secondary ms-2" data-copy="#cta-num"><i class="bi bi-clipboard"></i> Copiar</button></li>
+                            <li class="mb-1"><i class="bi bi-person-badge"></i> A nombre de: <strong>Amigos de Cuatro Patas</strong></li>
+                        </ul>
+
+                        <div class="alert alert-warning d-flex align-items-start gap-2" role="note">
+                            <i class="bi bi-info-circle mt-1"></i>
+                            <div>
+                                ¿Necesitas recibo? Escríbenos a <a href="mailto:contacto@amigos4patas.org">contacto@amigos4patas.org</a>.
+                            </div>
+                        </div>
+
+                        <div class="text-muted small">También aceptamos transferencias internacionales. Contáctanos para instrucciones.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <h3 class="h5">Donar en especie</h3>
+                        <p class="text-muted">Puedes llevar o enviar insumos a nuestro centro de acopio.</p>
+                        <div class="row">
+                            <div class="col-6">
+                                <ul class="mb-2">
+                                    <li>Concentrado / latas</li>
+                                    <li>Arena para gatos</li>
+                                    <li>Collares y correas</li>
+                                    <li>Camas y mantas</li>
+                                </ul>
+                            </div>
+                            <div class="col-6">
+                                <ul class="mb-2">
+                                    <li>Antipulgas / desparasitantes</li>
+                                    <li>Gasas / vendas</li>
+                                    <li>Shampoo medicado</li>
+                                    <li>Transportadoras</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="text-muted small">Dirección: 00 calle 0-00, Zona 0, Ciudad — Horario: L–S 9:00–17:00</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h3 class="h5">Apadrina</h3>
+                        <p class="text-muted mb-3">Cubre los gastos mensuales de una mascota específica (alimento, vacunas y controles). Recibirás actualizaciones de su progreso.</p>
+                        <a class="btn btn-outline-primary" href="/apadrina"><i class="bi bi-star"></i> Quiero apadrinar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Voluntariado -->
+<section id="voluntariado" class="container py-5">
+    <div class="d-flex align-items-center gap-2 mb-3">
+        <i class="bi bi-people-fill fs-3 text-primary"></i>
+        <h2 class="h3 m-0">Voluntariado</h2>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-12 col-lg-7">
+            <ol class="timeline list-unstyled">
+                <li class="timeline-item">
+                    <span class="timeline-dot bg-primary"></span>
+                    <div class="timeline-content">
+                        <h3 class="h6 mb-1">1) Completa el formulario</h3>
+                        <p class="text-muted mb-0">Cuéntanos tus horarios, habilidades y cómo te gustaría apoyar.</p>
+                    </div>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-dot bg-primary"></span>
+                    <div class="timeline-content">
+                        <h3 class="h6 mb-1">2) Inducción rápida</h3>
+                        <p class="text-muted mb-0">Recibe una guía con buenas prácticas y protocolos de seguridad.</p>
+                    </div>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-dot bg-primary"></span>
+                    <div class="timeline-content">
+                        <h3 class="h6 mb-1">3) ¡Manos a la obra!</h3>
+                        <p class="text-muted mb-0">Apoya en ferias de adopción, rescates, transporte o como hogar temporal.</p>
+                    </div>
+                </li>
+            </ol>
+            <a class="btn btn-primary" href="/voluntariado"><i class="bi bi-clipboard-check"></i> Postularme</a>
+        </div>
+
+        <div class="col-12 col-lg-5">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h3 class="h6 mb-3">Áreas de apoyo frecuentes</h3>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge rounded-pill text-bg-primary-subtle">Ferias de adopción</span>
+                        <span class="badge rounded-pill text-bg-primary-subtle">Transporte</span>
+                        <span class="badge rounded-pill text-bg-primary-subtle">Hogar temporal</span>
+                        <span class="badge rounded-pill text-bg-primary-subtle">Redes sociales</span>
+                        <span class="badge rounded-pill text-bg-primary-subtle">Veterinaria</span>
+                        <span class="badge rounded-pill text-bg-primary-subtle">Fotografía</span>
+                    </div>
+                    <hr />
+                    <p class="small text-muted mb-0">¿Tienes otra idea para ayudar? Escríbenos: <a href="mailto:contacto@amigos4patas.org">contacto@amigos4patas.org</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Impacto -->
+<section class="bg-body-tertiary py-5">
+    <div class="container">
+        <h2 class="h3 mb-4">Nuestro impacto</h2>
+        <div class="row g-4 text-center">
+            <div class="col-6 col-lg-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="fs-2 fw-bold counter" data-count="1200">0</div>
+                        <div class="text-muted">Adopciones</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="fs-2 fw-bold counter" data-count="800">0</div>
+                        <div class="text-muted">Esterilizaciones</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="fs-2 fw-bold counter" data-count="350">0</div>
+                        <div class="text-muted">Rescates</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="fs-2 fw-bold counter" data-count="150">0</div>
+                        <div class="text-muted">Hogares temporales</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="container py-5">
+    <h2 class="h3 mb-4">Preguntas frecuentes</h2>
+    <div class="accordion" id="faq">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="q1h">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1" aria-expanded="true" aria-controls="q1">
+                    ¿Cómo funciona el proceso de adopción?
+                </button>
+            </h2>
+            <div id="q1" class="accordion-collapse collapse show" aria-labelledby="q1h" data-bs-parent="#faq">
+                <div class="accordion-body">
+                    El proceso incluye solicitud, entrevista, validación del hogar y firma de compromiso de adopción responsable.
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="q2h">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2" aria-expanded="false" aria-controls="q2">
+                    ¿Puedo donar víveres o medicinas directamente?
+                </button>
+            </h2>
+            <div id="q2" class="accordion-collapse collapse" aria-labelledby="q2h" data-bs-parent="#faq">
+                <div class="accordion-body">
+                    Sí. Recibimos insumos en nuestro centro de acopio (ver lista y dirección en “Donar en especie”).
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="q3h">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3" aria-expanded="false" aria-controls="q3">
+                    ¿Necesito experiencia para ser voluntario?
+                </button>
+            </h2>
+            <div id="q3" class="accordion-collapse collapse" aria-labelledby="q3h" data-bs-parent="#faq">
+                <div class="accordion-body">
+                    No. Te brindamos una inducción corta. ¡Lo importante es tu disposición!
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA final -->
+<section class="container pb-6 pb-lg-7">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+            <div>
+                <h2 class="h4 mb-1">Gracias por formar parte del cambio</h2>
+                <p class="mb-0 text-muted">Comparte esta página y ayúdanos a llegar a más personas.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-success" href="/adopta"><i class="bi bi-heart"></i> Adoptar</a>
+                <a class="btn btn-warning text-dark" href="#donar"><i class="bi bi-gift"></i> Donar</a>
+                <a class="btn btn-primary" href="#voluntariado"><i class="bi bi-people"></i> Voluntariado</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Copiar cuenta bancaria
+        document.querySelectorAll('[data-copy]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = document.querySelector(btn.getAttribute('data-copy'));
+                if (!target) return;
+                navigator.clipboard.writeText(target.textContent.trim())
+                    .then(() => {
+                        btn.innerHTML = '<i class="bi bi-clipboard-check"></i> Copiado';
+                        setTimeout(() => btn.innerHTML = '<i class="bi bi-clipboard"></i> Copiar', 1500);
+                    });
+            });
+        });
+
+        // Scroll suave para anclas internas
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', (e) => {
+                const href = a.getAttribute('href');
+                if (!href || href === '#') return;
+                const el = document.querySelector(href);
+                if (!el) return;
+                e.preventDefault();
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Contadores de impacto (simple)
+        const counters = document.querySelectorAll('.counter');
+        const animate = (el) => {
+            const end = parseInt(el.getAttribute('data-count') || '0', 10);
+            let cur = 0;
+            const step = Math.max(1, Math.round(end / 60));
+            const t = setInterval(() => {
+                cur += step;
+                if (cur >= end) { cur = end; clearInterval(t); }
+                el.textContent = cur.toLocaleString('es-GT');
+            }, 20);
+        };
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { animate(e.target); io.unobserve(e.target); } });
+        }, { threshold: .3 });
+        counters.forEach(c => io.observe(c));
+    </script>
+}
+
+@* FAQ JSON-LD (escapando @ con @@ para no chocar con Razor) *@
+<script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@@type": "Question",
+          "name": "¿Cómo funciona el proceso de adopción?",
+          "acceptedAnswer": {
+            "@@type": "Answer",
+            "text": "Incluye solicitud, entrevista, validación del hogar y firma de compromiso de adopción responsable."
+          }
+        },
+        {
+          "@@type": "Question",
+          "name": "¿Puedo donar víveres o medicinas directamente?",
+          "acceptedAnswer": {
+            "@@type": "Answer",
+            "text": "Sí. Recibimos insumos en nuestro centro de acopio (ver lista y dirección en “Donar en especie”)."
+          }
+        },
+        {
+          "@@type": "Question",
+          "name": "¿Necesito experiencia para ser voluntario?",
+          "acceptedAnswer": {
+            "@@type": "Answer",
+            "text": "No. Te brindamos una inducción corta. ¡Lo importante es tu disposición!"
+          }
+        }
+      ]
+    }
+</script>

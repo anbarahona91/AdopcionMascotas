@@ -1,0 +1,51 @@
+﻿@using AdopcionMascotas.Models
+@model IEnumerable<SeguimientoAdopcion>
+
+<div class="table-responsive">
+    <table class="table table-sm align-middle">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Tipo</th>
+                <th>Estado</th>
+                <th>Notas</th>
+                <th class="text-end">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr><td colspan="5" class="text-center text-muted">No hay seguimientos programados.</td></tr>
+            }
+            else
+            {
+                foreach (var s in Model)
+                {
+                    <tr>
+                        <td>@s.FechaProgramada</td>
+                        <td>@s.Tipo</td>
+                        <td>@await Html.PartialAsync("~/Views/Adopcion/_BadgeEstadoSeguimiento.cshtml", s.Estado)</td>
+                        <td>@s.Notas </td>
+                        <td class="text-end">
+                            @if (s.Estado == EstadoSeguimiento.Pendiente)
+                            {
+                                <form asp-controller="Adopcion" asp-action="SeguimientoEstado" method="post" class="d-inline">
+                                    <input type="hidden" name="idSeguimiento" value="@s.Id" />
+                                    <input type="hidden" name="idSolicitud" value="@s.IdSolicitud" />
+                                    <input type="hidden" name="estado" value="Realizado" />
+                                    <button class="btn btn-outline-success btn-sm">Marcar realizado</button>
+                                </form>
+                                <form asp-controller="Adopcion" asp-action="SeguimientoEstado" method="post" class="d-inline ms-1">
+                                    <input type="hidden" name="idSeguimiento" value="@s.Id" />
+                                    <input type="hidden" name="idSolicitud" value="@s.IdSolicitud" />
+                                    <input type="hidden" name="estado" value="Cancelado" />
+                                    <button class="btn btn-outline-secondary btn-sm">Cancelar</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

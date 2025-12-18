@@ -1,0 +1,47 @@
+﻿@model AdopcionMascotas.Models.Refugio
+@{
+    ViewData["Title"] = "Detalle Refugio";
+}
+<section class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">@Model.Nombre</h2>
+        <div class="d-flex gap-2">
+            <a class="btn btn-warning" asp-action="Editar" asp-route-id="@Model.Id"><i class="bi bi-pencil"></i> Editar</a>
+            <form asp-action="CambiarEstado" asp-route-id="@Model.Id" method="post" class="d-inline">
+                <input type="hidden" name="estado" value="@(Model.Estado == "ACTIVO" ? "INACTIVO" : "ACTIVO")" />
+                <button class="btn btn-outline-secondary" type="submit">
+                    <i class="bi bi-toggle2-@(Model.Estado == "ACTIVO" ? "on" : "off")"></i> @(Model.Estado == "ACTIVO" ? "Inactivar" : "Activar")
+                </button>
+            </form>
+            <form asp-action="Eliminar" asp-route-id="@Model.Id" method="post" class="d-inline" onsubmit="return confirm('¿Eliminar este refugio?');">
+                <button class="btn btn-outline-danger" type="submit"><i class="bi bi-trash"></i> Eliminar</button>
+            </form>
+        </div>
+    </div>
+    <div class="row g-3">
+        <div class="col-md-3">
+            <img class="w-100 rounded" style="object-fit:cover" src="@(string.IsNullOrWhiteSpace(Model.LogoRuta) ? "/img/refugio-default.png" : Model.LogoRuta)" alt="logo" />
+            <span class="badge mt-2 @(Model.Estado == "ACTIVO" ? "bg-success" : "bg-secondary")">@Model.Estado</span>
+        </div>
+        <div class="col-md-9">
+            <p class="text-muted mb-1">@Model.AliasPublico</p>
+            <p>@Model.Descripcion</p>
+            <dl class="row">
+                <dt class="col-sm-3">Teléfono</dt>
+                <dd class="col-sm-9">@Model.Telefono</dd>
+                <dt class="col-sm-3">Email</dt>
+                <dd class="col-sm-9">@Model.Email</dd>
+                <dt class="col-sm-3">Sitio Web</dt>
+                <dd class="col-sm-9"><a href="@Model.SitioWeb" target="_blank">@Model.SitioWeb</a></dd>
+                <dt class="col-sm-3">Dirección</dt>
+                <dd class="col-sm-9">@Model.Direccion</dd>
+                <dt class="col-sm-3">Departamento</dt>
+                <dd class="col-sm-9">@Model.Departamento</dd>
+                <dt class="col-sm-3">Municipio</dt>
+                <dd class="col-sm-9">@Model.Municipio</dd>
+                <dt class="col-sm-3">Capacidad</dt>
+                <dd class="col-sm-9">@Model.CapacidadAnimal</dd>
+            </dl>
+        </div>
+    </div>
+</section>

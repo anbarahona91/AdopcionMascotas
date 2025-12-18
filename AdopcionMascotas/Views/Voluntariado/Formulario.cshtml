@@ -1,0 +1,59 @@
+﻿@model AdopcionMascotas.Models.ViewModels.VoluntarioFormularioViewModel
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Sé voluntario";
+}
+<section class="container py-5">
+    <h1 class="fw-bold mb-3">Únete como voluntario/a 🐾</h1>
+    <p class="text-muted">Participa en jornadas, ferias de adopción y campañas de educación.</p>
+    <hr />
+    <form asp-action="Index" method="post" class="row g-3">
+        @Html.AntiForgeryToken()
+        <div class="col-md-6">
+            <label class="form-label">Nombre completo</label>
+            <input asp-for="NombreCompleto" class="form-control" />
+            <span asp-validation-for="NombreCompleto" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Correo</label>
+            <input asp-for="Correo" class="form-control" />
+            <span asp-validation-for="Correo" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Teléfono</label>
+            <input asp-for="Telefono" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Departamento</label>
+            <input asp-for="Departamento" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Municipio</label>
+            <input asp-for="Municipio" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Disponibilidad</label>
+            <select asp-for="Disponibilidad" class="form-select">
+                <option value="EntreSemana">Entre semana</option>
+                <option value="FinesDeSemana">Fines de semana</option>
+                <option value="Flexible">Flexible</option>
+            </select>
+            <span asp-validation-for="Disponibilidad" class="text-danger"></span>
+        </div>
+        <div class="col-md-8">
+            <label class="form-label">Áreas de interés</label>
+            <input asp-for="AreasInteres" class="form-control" placeholder="Eventos, redes sociales, rescate, hogar temporal..." />
+        </div>
+        <div class="col-12">
+            <label class="form-label">Mensaje</label>
+            <textarea asp-for="Mensaje" class="form-control" rows="4"></textarea>
+        </div>
+        <div class="col-12 d-flex gap-2">
+            <button class="btn btn-success px-4" type="submit">Enviar solicitud</button>
+            <a href="/" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</section>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

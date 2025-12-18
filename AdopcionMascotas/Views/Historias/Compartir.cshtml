@@ -1,0 +1,109 @@
+﻿@model AdopcionMascotas.Models.ViewModels.HistoriaFormularioViewModel
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Compartir mi historia";
+}
+
+@await Html.PartialAsync("_AlertsTempData")
+
+<section class="bg-dark text-white position-relative">
+    <div class="container py-5 py-lg-6">
+        <nav class="mb-3" aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-dark m-0">
+                <li class="breadcrumb-item"><a class="link-light" href="/">Inicio</a></li>
+                <li class="breadcrumb-item"><a class="link-light" href="/historias">Historias felices</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Compartir mi historia</li>
+            </ol>
+        </nav>
+        <h1 class="display-6 fw-bold">Cuéntanos tu historia</h1>
+        <p class="lead text-white-50 mb-0">Inspirarás a más familias a adoptar responsablemente 😊</p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <form asp-action="Compartir" asp-controller="Historias" method="post" enctype="multipart/form-data" class="card border-0 shadow-sm">
+        @Html.AntiForgeryToken()
+        <div class="card-body">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="NombreMascota" class="form-label"></label>
+                    <input asp-for="NombreMascota" class="form-control" />
+                    <span asp-validation-for="NombreMascota" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-3">
+                    <label asp-for="Especie" class="form-label"></label>
+                    <select asp-for="Especie" class="form-select">
+                        <option>Perro</option>
+                        <option>Gato</option>
+                        <option>Otro</option>
+                    </select>
+                    <span asp-validation-for="Especie" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-3">
+                    <label asp-for="FechaAdopcion" class="form-label"></label>
+                    <input asp-for="FechaAdopcion" type="date" class="form-control" />
+                    <span asp-validation-for="FechaAdopcion" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="AdoptanteNombre" class="form-label"></label>
+                    <input asp-for="AdoptanteNombre" class="form-control" />
+                    <span asp-validation-for="AdoptanteNombre" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-12">
+                    <label asp-for="Resumen" class="form-label">Resumen (máx. 400)</label>
+                    <textarea asp-for="Resumen" rows="2" class="form-control"></textarea>
+                    <span asp-validation-for="Resumen" class="text-danger"></span>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Relato (puedes pegar texto con formato)</label>
+                    <textarea asp-for="RelatoHtml" rows="8" class="form-control" placeholder="Cuenta cómo cambió tu vida junto a tu mascota..."></textarea>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Foto ANTES</label>
+                    <input asp-for="FotoAntes" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+                    <div class="form-text">JPG/PNG/WEBP hasta 4MB.</div>
+                    <img id="prevAntes" class="img-fluid rounded mt-2 d-none" alt="Preview antes" />
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Foto DESPUÉS</label>
+                    <input asp-for="FotoDespues" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+                    <div class="form-text">JPG/PNG/WEBP hasta 4MB.</div>
+                    <img id="prevDespues" class="img-fluid rounded mt-2 d-none" alt="Preview después" />
+                </div>
+            </div>
+        </div>
+        <div class="card-footer d-flex gap-2">
+            <a href="/historias" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Volver</a>
+            <button type="submit" class="btn btn-primary ms-auto"><i class="bi bi-upload"></i> Enviar historia</button>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const bindPreview = (inputId, imgId) => {
+            const input = document.getElementById(inputId);
+            const img = document.getElementById(imgId);
+            if (!input || !img) return;
+            input.addEventListener('change', ev => {
+                const f = ev.target.files?.[0];
+                if (!f) { img.classList.add('d-none'); return; }
+                const r = new FileReader();
+                r.onload = e => { img.src = e.target.result; img.classList.remove('d-none'); };
+                r.readAsDataURL(f);
+            });
+        };
+        bindPreview('FotoAntes','prevAntes');
+        bindPreview('FotoDespues','prevDespues');
+    </script>
+}

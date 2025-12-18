@@ -1,0 +1,56 @@
+﻿@using AdopcionMascotas.Models.Seguridad
+@model SolicitudRecuperacion
+@{
+    Layout = "_LoginLayout";
+    ViewData["Title"] = "Recuperar Contraseña";
+}
+
+<div class="container-fluid d-flex justify-content-center align-items-center min-vh-100 px-3">
+    <div class="card login-card p-4" style="width: 100%; max-width: 420px;">
+        <h4 class="text-primary mb-3"><i class="bi bi-key"></i> Recuperar Contraseña</h4>
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">@TempData["Error"]</div>
+        }
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+
+        <form method="post" asp-antiforgery="true">
+            @Html.AntiForgeryToken()
+            <div class="mb-3">
+                <label>Nombre de usuario</label>
+                <input asp-for="UsuarioSolicitante" class="form-control" maxlength="15" required />
+                <small class="form-text text-muted">Máximo 15 caracteres.</small>
+            </div>
+
+            <div class="mb-3">
+                <label>Correo de contacto</label>
+                <input asp-for="CorreoContacto" type="email" class="form-control" />
+                <small class="form-text text-muted">Debe ser un correo institucional si es posible.</small>
+            </div>
+
+            <div class="mb-3">
+                <label>Mensaje adicional (opcional)</label>
+                <textarea asp-for="MensajeAdicional" class="form-control" maxlength="200" rows="3"></textarea>
+                <small class="form-text text-muted">Máximo 200 caracteres.</small>
+            </div>
+
+            <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-envelope"></i> Enviar solicitud
+                </button>
+            </div>
+
+            <div class="d-grid mb-3">
+                <button type="button" class="btn btn-secondary" onclick="history.back()">
+                    <i class="bi bi-arrow-left"></i> Regresar
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>

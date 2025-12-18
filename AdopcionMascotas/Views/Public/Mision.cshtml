@@ -1,0 +1,279 @@
+﻿@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Nuestra Misión";
+}
+
+<section class="bg-dark text-white position-relative">
+    <div class="container py-5 py-lg-6">
+        <nav class="mb-3" aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-dark m-0">
+                <li class="breadcrumb-item"><a class="link-light" href="/">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Nuestra Misión</li>
+            </ol>
+        </nav>
+
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold mb-2">Nuestra misión</h1>
+                <p class="lead text-white-50 mb-0">
+                    Promover la adopción responsable, la educación en bienestar animal y el acompañamiento a rescatistas y albergues.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a class="btn btn-success btn-lg" href="/adopta"><i class="bi bi-heart-fill"></i> Adoptar</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <!-- Tabs: Misión / Visión / Valores -->
+    <ul class="nav nav-pills gap-2 mb-4" id="mvvTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-mision" data-bs-toggle="pill" data-bs-target="#pane-mision" type="button" role="tab">
+                <i class="bi bi-bullseye"></i> Misión
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-vision" data-bs-toggle="pill" data-bs-target="#pane-vision" type="button" role="tab">
+                <i class="bi bi-binoculars"></i> Visión
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-valores" data-bs-toggle="pill" data-bs-target="#pane-valores" type="button" role="tab">
+                <i class="bi bi-stars"></i> Valores
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+        <!-- Misión -->
+        <div class="tab-pane fade show active" id="pane-mision" role="tabpanel" aria-labelledby="tab-mision">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="fs-5 mb-0">
+                        Inspirar y facilitar adopciones responsables, impulsar la educación en bienestar animal
+                        y fortalecer a quienes rescatan, rehabilitan y protegen a los animales en Guatemala.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visión -->
+        <div class="tab-pane fade" id="pane-vision" role="tabpanel" aria-labelledby="tab-vision">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="fs-5 mb-0">
+                        Un país donde cada animal de compañía tenga un hogar amoroso y la comunidad practique
+                        una convivencia responsable, empática y sostenible.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Valores -->
+        <div class="tab-pane fade" id="pane-valores" role="tabpanel" aria-labelledby="tab-valores">
+            <div class="row g-4">
+                @* 4 principios clave *@
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success-subtle text-success mb-3" style="width:48px;height:48px;">
+                                <i class="bi bi-shield-check fs-4"></i>
+                            </div>
+                            <h3 class="h6">Transparencia</h3>
+                            <p class="text-muted mb-0">Rendimos cuentas y publicamos resultados e impactos.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary mb-3" style="width:48px;height:48px;">
+                                <i class="bi bi-clipboard2-check fs-4"></i>
+                            </div>
+                            <h3 class="h6">Responsabilidad</h3>
+                            <p class="text-muted mb-0">Fomentamos adopción informada y cuidados de por vida.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-warning-subtle text-warning mb-3" style="width:48px;height:48px;">
+                                <i class="bi bi-heart-pulse fs-4"></i>
+                            </div>
+                            <h3 class="h6">Empatía</h3>
+                            <p class="text-muted mb-0">Ponemos el bienestar animal al centro de cada decisión.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-info-subtle text-info mb-3" style="width:48px;height:48px;">
+                                <i class="bi bi-mortarboard fs-4"></i>
+                            </div>
+                            <h3 class="h6">Educación</h3>
+                            <p class="text-muted mb-0">Capacitamos a familias, escuelas y comunidades.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Objetivos estratégicos -->
+    <div class="card border-0 shadow-sm mt-4">
+        <div class="card-body">
+            <h2 class="h5 mb-3">Objetivos estratégicos</h2>
+            <div class="row g-3">
+                <div class="col-12 col-lg-6">
+                    <ul class="mb-0">
+                        <li>Incrementar la tasa de adopción responsable anual.</li>
+                        <li>Reducir abandono mediante educación y esterilización.</li>
+                        <li>Fortalecer la red de hogares temporales y rescatistas.</li>
+                    </ul>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <ul class="mb-0">
+                        <li>Impulsar campañas masivas de vacunación y desparasitación.</li>
+                        <li>Promover políticas públicas de bienestar animal.</li>
+                        <li>Conectar donantes con necesidades reales de albergues.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Programas / Líneas de acción -->
+    <div class="row g-4 mt-1">
+        <div class="col-12 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h3 class="h6 mb-2"><i class="bi bi-house-heart"></i> Adopción responsable</h3>
+                    <p class="text-muted mb-2">Ferias, entrevistas, acompañamiento post-adopción y difusión de casos.</p>
+                    <a class="btn btn-outline-success btn-sm" href="/adopta">Ver mascotas</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h3 class="h6 mb-2"><i class="bi bi-mortarboard"></i> Educación y comunidad</h3>
+                    <p class="text-muted mb-2">Charlas en escuelas, guías para familias y contenidos de buenas prácticas.</p>
+                    <a class="btn btn-outline-primary btn-sm" href="/recursos">Recursos</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h3 class="h6 mb-2"><i class="bi bi-heart-pulse"></i> Salud y esterilización</h3>
+                    <p class="text-muted mb-2">Jornadas con clínicas aliadas y fondos para casos de emergencia.</p>
+                    <a class="btn btn-outline-warning btn-sm" href="/donar">Donar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transparencia -->
+    <div class="card border-0 shadow-sm mt-4">
+        <div class="card-body">
+            <h2 class="h6 mb-3"><i class="bi bi-clipboard-data"></i> Transparencia</h2>
+            <div class="row g-3">
+                <div class="col-12 col-lg-4">
+                    <a class="btn btn-outline-secondary w-100" href="/transparencia/reportes"><i class="bi bi-graph-up-arrow"></i> Reportes de impacto</a>
+                </div>
+                <div class="col-12 col-lg-4">
+                    <a class="btn btn-outline-secondary w-100" href="/transparencia/finanzas"><i class="bi bi-cash-stack"></i> Finanzas</a>
+                </div>
+                <div class="col-12 col-lg-4">
+                    <a class="btn btn-outline-secondary w-100" href="/transparencia/politicas"><i class="bi bi-file-earmark-text"></i> Políticas</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Impacto (contadores) -->
+<section class="bg-body-tertiary py-5">
+    <div class="container">
+        <h2 class="h5 mb-4">Nuestro impacto</h2>
+        <div class="row g-4 text-center">
+            <div class="col-6 col-lg-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="fs-2 fw-bold counter" data-count="1200">0</div>
+                        <div class="text-muted">Adopciones</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="fs-2 fw-bold counter" data-count="800">0</div>
+                        <div class="text-muted">Esterilizaciones</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="fs-2 fw-bold counter" data-count="350">0</div>
+                        <div class="text-muted">Rescates</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="fs-2 fw-bold counter" data-count="150">0</div>
+                        <div class="text-muted">Hogares temporales</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a class="btn btn-success" href="/donar"><i class="bi bi-gift"></i> Súmate</a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Contadores de impacto
+        const counters = document.querySelectorAll('.counter');
+        const animate = (el) => {
+            const end = parseInt(el.getAttribute('data-count') || '0', 10);
+            let cur = 0;
+            const step = Math.max(1, Math.round(end / 60));
+            const t = setInterval(() => {
+                cur += step;
+                if (cur >= end) { cur = end; clearInterval(t); }
+                el.textContent = cur.toLocaleString('es-GT');
+            }, 20);
+        };
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { animate(e.target); io.unobserve(e.target); } });
+        }, { threshold: .3 });
+        counters.forEach(c => io.observe(c));
+    </script>
+}
+
+@* JSON-LD de AboutPage (escapar @ con @@ para Razor) *@
+<script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "AboutPage",
+      "name": "Nuestra Misión - Amigos de Cuatro Patas",
+      "mainEntity": {
+        "@@type": "Organization",
+        "name": "Amigos de Cuatro Patas",
+        "areaServed": "GT",
+        "email": "contacto@amigoscuatropatas.org",
+        "url": "https://www.amigoscuatropatas.org"
+      }
+    }
+</script>

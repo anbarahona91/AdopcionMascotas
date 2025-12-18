@@ -1,0 +1,89 @@
+﻿@model AdopcionMascotas.Models.ViewModels.RefugioBuscarViewModel
+@{
+    ViewData["Title"] = "Refugios";
+}
+<section class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Refugios</h2>
+        <a class="btn btn-success" asp-action="Crear"><i class="bi bi-plus-lg"></i> Nuevo</a>
+    </div>
+
+    <form class="row g-2 mb-3" method="get">
+        <div class="col-md-4">
+            <input type="text" name="Q" value="@Model.Q" class="form-control" placeholder="Buscar por nombre, email..." />
+        </div>
+        <div class="col-md-3">
+            <select asp-for="Estado" class="form-select">
+                <option value="">(Todos)</option>
+                <option value="ACTIVO">ACTIVO</option>
+                <option value="INACTIVO">INACTIVO</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <select asp-for="TamanoPagina" class="form-select">
+                @foreach (var n in new[] { 10, 12, 20, 50 })
+                {
+                    <option value="@n">@n</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i> Buscar</button>
+            <a class="btn btn-secondary" asp-action="Index">Limpiar</a>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Logo</th>
+                    <th>Nombre</th>
+                    <th>Estado</th>
+                    <th>Contacto</th>
+                    <th>Capacidad</th>
+                    <th style="width:140px;"></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var r in Model.Items)
+            {
+                <tr>
+                    <td>
+                        <img src="@(string.IsNullOrWhiteSpace(r.LogoRuta)?"/img/refugio-default.png":r.LogoRuta)" alt="logo" style="height:40px;width:40px;object-fit:cover;border-radius:8px;" />
+                    </td>
+                    <td class="fw-semibold">@r.Nombre <small class="text-muted d-block">@r.AliasPublico</small></td>
+                    <td>
+                        <span class="badge @(r.Estado=="ACTIVO"?"bg-success":"bg-secondary")">@r.Estado</span>
+                    </td>
+                    <td>
+                        <div>@r.Telefono</div>
+                        <div class="text-muted">@r.Email</div>
+                    </td>
+                    <td>@(r.CapacidadAnimal?.ToString() ?? "-")</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Detalle" asp-route-id="@r.Id"><i class="bi bi-eye"></i></a>
+                        <a class="btn btn-sm btn-outline-warning" asp-action="Editar" asp-route-id="@r.Id"><i class="bi bi-pencil"></i></a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+
+    @{
+        var totalPaginas = (int)Math.Ceiling((double)Model.Total / Model.TamanoPagina);
+        if (totalPaginas < 1) { totalPaginas = 1; }
+    }
+    <nav>
+        <ul class="pagination">
+            @for (int p = 1; p <= totalPaginas; p++)
+            {
+                <li class="page-item @(Model.Pagina==p?"active":"")">
+                    <a class="page-link" href="@Url.Action("Index", new { Q=Model.Q, Estado=Model.Estado, Pagina=p, TamanoPagina=Model.TamanoPagina })">@p</a>
+                </li>
+            }
+        </ul>
+    </nav>
+</section>

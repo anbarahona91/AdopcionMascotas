@@ -1,0 +1,41 @@
+﻿@{
+    var ok = TempData["Ok"] as string;
+    var err = TempData["Error"] as string;
+    var warn = TempData["Warn"] as string; // opcional
+}
+
+@if (!string.IsNullOrWhiteSpace(ok))
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle me-2"></i> @Html.Raw(ok)
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+@if (!string.IsNullOrWhiteSpace(warn))
+{
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle me-2"></i> @Html.Raw(warn)
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+@if (!string.IsNullOrWhiteSpace(err))
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-x-circle me-2"></i> @Html.Raw(err)
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        // Auto-cerrar alerts después de unos segundos (opcional)
+        setTimeout(() => {
+            document.querySelectorAll('.alert-dismissible.show')?.forEach(a => {
+                const closeBtn = a.querySelector('.btn-close');
+                if (closeBtn) closeBtn.click();
+            });
+        }, 6000);
+    </script>
+}

@@ -1,0 +1,27 @@
+﻿@model AdopcionMascotas.Models.ViewModels.MascotaFormularioViewModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Editar mascota";
+}
+<h1 class="h3 mb-3">Editar mascota</h1>
+
+<form asp-action="Editar"
+      asp-route-id="@Model.IdMascota"
+      method="post"
+      enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="IdMascota" />
+    <input type="hidden" asp-for="VersionFila" />
+
+    <div class="card-body">
+        <partial name="_Formulario" model="Model" />
+    </div>
+    <div class="card-footer d-flex gap-2">
+        <a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
+        <button class="btn btn-primary"><i class="bi bi-save"></i> Guardar cambios</button>
+    </div>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

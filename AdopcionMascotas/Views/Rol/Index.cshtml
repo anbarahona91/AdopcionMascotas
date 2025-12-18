@@ -1,0 +1,145 @@
+﻿@using AdopcionMascotas.Helpers
+@using AdopcionMascotas.Models.ViewModels.Seguridad
+@model RolIndexViewModel
+@{
+    ViewData["Title"] = "Gestión de Roles";
+}
+
+<div class="container mt-3">
+    <!-- Tarjeta de Búsqueda -->
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h5><i class="bi bi-search"></i> Búsqueda de Roles</h5>
+        </div>
+        <div class="card-body">
+            <form method="get">
+                <div class="row g-2">
+                    <div class="col-md-4">
+                        <label class="form-label"><i class="bi bi-tag"></i> Nombre del rol</label>
+                        <input type="text" name="nombre" value="@Model.FiltroNombre" class="form-control" placeholder="Ej: Administrador" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label"><i class="bi bi-circle-half"></i> Estado</label>
+                        <select name="estado" class="form-select">
+                            <option value="">-- Todos --</option>
+                            <option value="Activo" selected="@(Model.FiltroEstado == "Activo")">Activo</option>
+                            <option value="Inactivo" selected="@(Model.FiltroEstado == "Inactivo")">Inactivo</option>
+                        </select>
+                    </div>
+                    <div class="col-md-5 d-flex align-items-end justify-content-end">
+                        <button type="submit" class="btn btn-sm btn-primary me-2">
+                            <i class="bi bi-search"></i> Buscar
+                        </button>
+                        <a asp-action="Index" class="btn btn-sm btn-secondary">
+                            <i class="bi bi-arrow-clockwise"></i> Restablecer
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Tabla de roles -->
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white d-flex justify-content-between">
+            <h5>
+                <i class="bi bi-person-lock"></i> Listado de Roles
+            </h5>
+
+            <div class="d-flex justify-content-end">
+                @if (Html.TienePermiso("Rol.Crear"))
+                {
+                    <a asp-action="Crear" class="btn btn-success btn-outline-light btn-sm">
+                        <i class="bi bi-plus-circle"></i> Crear Nuevo Rol
+                    </a>
+                }
+            </div>
+        </div>
+        <div class="card-body">
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">
+                    <i class="bi bi-exclamation-triangle-fill"></i> @TempData["Error"]
+                </div>
+            }
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">
+                    <i class="bi bi-check-circle-fill"></i> @TempData["Success"]
+                </div>
+            }
+
+            <table class="table table-sm table-striped table-hover align-middle">
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th>#</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Roles != null && Model.Roles.Any())
+                    {
+                        @foreach (var rol in Model.Roles)
+                        {
+                            <tr class="text-center">
+                                <td>@rol.Id</td>
+                                <td>@rol.Nombre</td>
+                                <td>@rol.Descripcion</td>
+                                <td>
+                                    <span class="badge bg-@(rol.Estado == 1 ? "success" : "danger")">
+                                        @(rol.Estado == 1 ? "Activo" : "Inactivo")
+                                    </span>
+                                </td>
+                                <td>
+                                    @if (Html.TienePermiso("Rol.Editar"))
+                                    {
+                                        <a asp-action="Editar" asp-route-id="@rol.Id" class="btn btn-sm btn-info" title="Editar">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                    }
+                                    @if (Html.TienePermiso("Rol.AsignarPermisos"))
+                                    {
+                                        <a asp-action="AsignarPermisos" asp-route-id="@rol.Id" class="btn btn-sm btn-warning" title="Permisos">
+                                            <i class="bi bi-shield-lock"></i>
+                                        </a>
+                                    }
+                                    @*                                     <a asp-action="Desactivar" asp-route-id="@rol.Id" class="btn btn-sm btn-danger" title="Desactivar">
+                                        <i class="bi bi-x-circle"></i>
+                                    </a> *@
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">
+                                <i class="bi bi-info-circle"></i> No se encontraron roles.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            @if (Model.TotalPaginas > 1)
+            {
+                <nav>
+                    <ul class="pagination justify-content-center">
+                        @for (int i = 1; i <= Model.TotalPaginas; i++)
+                        {
+                            <li class="page-item @(i == Model.PaginaActual ? "active" : "")">
+                                <a class="page-link" href="?pagina=@i&nombre=@Model.FiltroNombre&estado=@Model.FiltroEstado">@i</a>
+                            </li>
+                        }
+                    </ul>
+                </nav>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,219 @@
+﻿@model AdopcionMascotas.Models.ViewModels.MascotaFormularioViewModel
+
+@* Views/Shared/_AlertasTempData.cshtml *@
+@{
+    string? ok = TempData["Ok"] as string;
+    string? warn = TempData["Warn"] as string;
+    string? error = TempData["Error"] as string;
+    string? info = TempData["Info"] as string;
+}
+@if (!string.IsNullOrWhiteSpace(ok))
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle me-2"></i>@ok
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+@if (!string.IsNullOrWhiteSpace(warn))
+{
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle me-2"></i>@warn
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+@if (!string.IsNullOrWhiteSpace(error))
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-x-octagon me-2"></i>@error
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+@if (!string.IsNullOrWhiteSpace(info))
+{
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        <i class="bi bi-info-circle me-2"></i>@info
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <label class="form-label">Nombre</label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Especie</label>
+        <select asp-for="Especie" class="form-select" asp-items="@(new SelectList(Model.Especies))"></select>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Raza</label>
+        <input asp-for="Raza" class="form-control" />
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label">Sexo</label>
+        <select asp-for="Sexo" class="form-select">
+            <option value="M">Macho</option>
+            <option value="F">Hembra</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Tamaño</label>
+        <select asp-for="Tamano" class="form-select" asp-items="@(new SelectList(Model.Tamanos))"></select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Color</label>
+        <input asp-for="Color" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Peso (kg)</label>
+        <input asp-for="PesoKg" class="form-control" type="number" step="0.01" />
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label">Edad (meses)</label>
+        <input asp-for="EdadMeses" class="form-control" type="number" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Fecha de ingreso</label>
+        <input asp-for="FechaIngreso" class="form-control" type="date" />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Esterilizado</label>
+        <select asp-for="Esterilizado" class="form-select"><option>S</option><option selected>N</option></select>
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Vacunado</label>
+        <select asp-for="Vacunado" class="form-select"><option>S</option><option selected>N</option></select>
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Desparasitado</label>
+        <select asp-for="Desparasitado" class="form-select"><option>S</option><option selected>N</option></select>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label">Microchip</label>
+        <input asp-for="Microchip" class="form-control" />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Estado de adopción</label>
+        <select asp-for="EstadoAdopcion" class="form-select" asp-items="@(new SelectList(Model.EstadosAdopcionCat))"></select>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Ubicación</label>
+        <input asp-for="Ubicacion" class="form-control" />
+    </div>
+
+    <div class="col-12">
+        <label class="form-label">Temperamento</label>
+        <input asp-for="Temperamento" class="form-control" />
+    </div>
+    <div class="col-12">
+        <label class="form-label">Descripción</label>
+        <textarea asp-for="Descripcion" rows="4" class="form-control"></textarea>
+    </div>
+
+    <div class="col-lg-8">
+        <label class="form-label">Foto</label>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="row g-3 align-items-center">
+                    <div class="col-md-7">
+                        <div class="mb-2">
+                            <input asp-for="FotoArchivo" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+                            <small class="text-muted">JPG/PNG/WEBP, máx. 3 MB.</small>
+                            <span asp-validation-for="FotoArchivo" class="text-danger d-block"></span>
+                        </div>
+
+                        <div class="input-group">
+                            <span class="input-group-text">URL</span>
+                            <input asp-for="FotoUrl" class="form-control" placeholder="/img/Mascotas/mi-foto.jpg o https://..." />
+                            <button class="btn btn-outline-secondary" type="button" id="btnGaleria"><i class="bi bi-images"></i> Galería</button>
+                        </div>
+                        <span asp-validation-for="FotoUrl" class="text-danger d-block"></span>
+                    </div>
+
+                    <div class="col-md-5 text-center">
+                        <img id="previewFoto" src="@(string.IsNullOrWhiteSpace(Model.FotoUrl) ? "/img/Ilustraciones/imagenDefault.png" : Model.FotoUrl)"
+                             class="rounded border object-fit-cover" style="width:100%;max-height:220px" alt="Vista previa" />
+                        <div class="small text-muted mt-1">Vista previa</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label">Destacado</label>
+        <select asp-for="Destacado" class="form-select"><option>N</option><option>S</option></select>
+    </div>
+
+    <input type="hidden" asp-for="VersionFila" />
+</div>
+
+@section Scripts{
+    <script>
+        (function () {
+            const fileInput = document.getElementById('FotoArchivo');
+            const urlInput = document.getElementById('FotoUrl');
+            const preview = document.getElementById('previewFoto');
+            const btnGaleria = document.getElementById('btnGaleria');
+
+            const setPreview = (src) => { if (src) preview.src = src; };
+
+            fileInput?.addEventListener('change', (e) => {
+                const f = e.target.files?.[0];
+                if (!f) return;
+                const ok = ['image/jpeg','image/png','image/webp'].includes(f.type) && f.size <= 3*1024*1024;
+                if (!ok) { alert('Formato o tamaño no permitido.'); e.target.value = ''; return; }
+                const reader = new FileReader();
+                reader.onload = () => setPreview(reader.result);
+                reader.readAsDataURL(f);
+                // Si eligen archivo, limpiamos URL para evitar ambigüedad.
+                if (urlInput) urlInput.value = '';
+            });
+
+            urlInput?.addEventListener('input', (e) => {
+                const v = e.target.value.trim();
+                if (v) setPreview(v);
+            });
+
+            // Galería mínima: abre un modal y permite elegir una imagen de /uploads/mascotas
+            btnGaleria?.addEventListener('click', async () => {
+                const resp = await fetch('/Mascotas/galeria'); // devuelve JSON: [".../uploads/mascotas/a.jpg", ...]
+                if (!resp.ok) { alert('No se pudo cargar la galería'); return; }
+                const imgs = await resp.json();
+                const html = imgs.map(u => `<img src="${u}" data-url="${u}" class="img-thumbnail m-1" style="height:90px;cursor:pointer;">`).join('');
+                const modal = document.getElementById('modalGaleriaBody');
+                modal.innerHTML = html;
+                new bootstrap.Modal('#modalGaleria').show();
+
+                modal.querySelectorAll('img').forEach(img=>{
+                    img.addEventListener('click', ()=>{
+                        const u = img.getAttribute('data-url');
+                        if (urlInput) urlInput.value = u;
+                        setPreview(u);
+                        document.getElementById('FotoArchivo').value = '';
+                        bootstrap.Modal.getInstance(document.getElementById('modalGaleria')).hide();
+                    });
+                });
+            });
+        })();
+    </script>
+
+    <!-- Modal galería -->
+    <div class="modal fade" id="modalGaleria" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Galería</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body" id="modalGaleriaBody"><div class="text-muted">Cargando...</div></div>
+                <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div>
+            </div>
+        </div>
+    </div>
+}

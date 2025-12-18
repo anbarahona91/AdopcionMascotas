@@ -1,0 +1,229 @@
+﻿@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Contacto";
+}
+
+<section class="bg-dark text-white position-relative">
+    <div class="container py-5 py-lg-6">
+        <nav class="mb-3" aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-dark m-0">
+                <li class="breadcrumb-item"><a class="link-light" href="/">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Contacto</li>
+            </ol>
+        </nav>
+
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold mb-2">Hablemos 🐾</h1>
+                <p class="lead text-white-50 mb-0">Escríbenos para adopciones, donaciones, voluntariado o alianzas.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <span class="badge bg-success-subtle text-success px-3 py-2">
+                    <i class="bi bi-paw"></i> ¡Gracias por apoyar!
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4">
+        <!-- Datos -->
+        <div class="col-12 col-lg-5">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Información de contacto</h2>
+
+                    <div class="d-flex align-items-start gap-3 mb-3">
+                        <i class="bi bi-envelope fs-4 text-primary"></i>
+                        <div>
+                            <div class="fw-semibold">Correo</div>
+                            <div>
+                                <a id="emailContacto" href="mailto:contacto@amigoscuatropatas.org">contacto@amigoscuatropatas.org</a>
+                                <button type="button" class="btn btn-sm btn-outline-secondary ms-1" data-copy="#emailContacto"><i class="bi bi-clipboard"></i> Copiar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-start gap-3 mb-3">
+                        <i class="bi bi-geo-alt fs-4 text-danger"></i>
+                        <div>
+                            <div class="fw-semibold">Ubicación</div>
+                            <div>Guatemala (citas previa coordinación)</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-start gap-3 mb-3">
+                        <i class="bi bi-clock fs-4 text-warning"></i>
+                        <div>
+                            <div class="fw-semibold">Horario</div>
+                            <div>L–S 9:00–17:00</div>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-outline-primary btn-sm" href="https://facebook.com" target="_blank" rel="noopener"><i class="bi bi-facebook"></i> Facebook</a>
+                        <a class="btn btn-outline-info btn-sm" href="https://twitter.com" target="_blank" rel="noopener"><i class="bi bi-twitter-x"></i> X</a>
+                        <a class="btn btn-outline-danger btn-sm" href="https://instagram.com" target="_blank" rel="noopener"><i class="bi bi-instagram"></i> Instagram</a>
+                    </div>
+
+                    <div class="ratio ratio-16x9 mt-4 rounded overflow-hidden">
+                        @* Reemplaza src por tu mapa si lo deseas *@
+                        <iframe title="Mapa de ubicación" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                                src="about:blank"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario -->
+        <div class="col-12 col-lg-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Envíanos un mensaje</h2>
+
+                    @* Mensajes desde TempData opcional *@
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success"><i class="bi bi-check-circle"></i> @TempData["Success"]</div>
+                    }
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger"><i class="bi bi-x-circle"></i> @TempData["Error"]</div>
+                    }
+
+                    <form id="frmContacto" method="post" action="/contacto" novalidate>
+                        @Html.AntiForgeryToken()
+
+                        @* Honeypot *@
+                        <div class="visually-hidden">
+                            <label for="hp">No llenar este campo</label>
+                            <input id="hp" name="hp" type="text" tabindex="-1" autocomplete="off" />
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <label class="form-label" for="Nombre">Nombre <span class="text-danger">*</span></label>
+                                <input class="form-control" id="Nombre" name="Nombre" required maxlength="100" />
+                                <div class="invalid-feedback">Ingresa tu nombre.</div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label class="form-label" for="Correo">Correo <span class="text-danger">*</span></label>
+                                <input class="form-control" id="Correo" name="Correo" type="email" inputmode="email" required maxlength="120" />
+                                <div class="invalid-feedback">Ingresa un correo válido.</div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label class="form-label" for="Telefono">Teléfono (opcional)</label>
+                                <input class="form-control" id="Telefono" name="Telefono" inputmode="tel" maxlength="25" />
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label class="form-label" for="Asunto">Asunto (opcional)</label>
+                                <input class="form-control" id="Asunto" name="Asunto" maxlength="120" />
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label" for="Mensaje">Mensaje <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="Mensaje" name="Mensaje" rows="5" required maxlength="2000" placeholder="Cuéntanos en qué podemos ayudarte…"></textarea>
+                                <div class="invalid-feedback">Escribe tu mensaje.</div>
+                                <div class="form-text text-end"><span id="chars">0</span>/2000</div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="Consent" required />
+                                    <label class="form-check-label" for="Consent">
+                                        Acepto ser contactado respecto a mi consulta. (No compartimos tu información)
+                                    </label>
+                                    <div class="invalid-feedback">Debes aceptar para poder enviar.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2 mt-4">
+                            <button class="btn btn-success" type="submit"><i class="bi bi-send"></i> Enviar</button>
+                            <button class="btn btn-outline-secondary" type="reset">Limpiar</button>
+                            <a class="btn btn-link ms-auto" href="mailto:contacto@amigoscuatropatas.org">
+                                <i class="bi bi-envelope"></i> Abrir correo
+                            </a>
+                        </div>
+
+                        @* Placeholder reCAPTCHA si luego lo integras *@
+                        @* <div class="g-recaptcha mt-3" data-sitekey="TU_SITE_KEY"></div> *@
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Copiar al portapapeles
+        document.querySelectorAll('[data-copy]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = document.querySelector(btn.getAttribute('data-copy'));
+                if (!target) return;
+                const txt = target.tagName === 'A' ? (target.getAttribute('href') || '').replace('mailto:', '') : target.textContent;
+                navigator.clipboard.writeText((txt || '').trim()).then(() => {
+                    const original = btn.innerHTML;
+                    btn.innerHTML = '<i class="bi bi-clipboard-check"></i> Copiado';
+                    setTimeout(() => btn.innerHTML = original, 1500);
+                });
+            });
+        });
+
+        // Contador de caracteres mensaje
+        const mensaje = document.getElementById('Mensaje');
+        const chars = document.getElementById('chars');
+        const updateChars = () => chars.textContent = (mensaje?.value?.length || 0);
+        mensaje?.addEventListener('input', updateChars); updateChars();
+
+        // Validación Bootstrap
+        const form = document.getElementById('frmContacto');
+        form?.addEventListener('submit', (e) => {
+            // Honeypot simple
+            if ((document.getElementById('hp')?.value || '').trim().length > 0) {
+                e.preventDefault(); return false;
+            }
+            if (!form.checkValidity()) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            form.classList.add('was-validated');
+        });
+    </script>
+}
+
+<style>
+    .bg-success-subtle {
+        background: rgba(25,135,84,.12);
+    }
+</style>
+
+@* JSON-LD Organization (escapa @ con @@) *@
+<script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "Organization",
+      "name": "Amigos de Cuatro Patas",
+      "url": "https://www.amigoscuatropatas.org",
+      "email": "contacto@amigoscuatropatas.org",
+      "address": {
+        "@@type": "PostalAddress",
+        "addressCountry": "GT",
+        "addressLocality": "Guatemala"
+      },
+      "contactPoint": [{
+        "@@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "contacto@amigoscuatropatas.org",
+        "areaServed": "GT",
+        "availableLanguage": ["es"]
+      }]
+    }
+</script>

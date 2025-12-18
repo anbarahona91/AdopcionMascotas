@@ -1,0 +1,16 @@
+﻿@using AdopcionMascotas.Models.ViewModels
+
+<!-- Modal Reportar Inconveniente -->
+<div class="modal fade" id="modalReporteInconveniente" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content shadow">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title"><i class="bi bi-exclamation-circle-fill"></i> Reportar Inconveniente</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                @await Html.PartialAsync("_FormularioReporteInconveniente", new ReporteInconvenienteViewModel())
+            </div>
+        </div>
+    </div>
+</div>

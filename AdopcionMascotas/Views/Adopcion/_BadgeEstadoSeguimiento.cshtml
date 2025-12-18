@@ -1,0 +1,14 @@
+﻿@using AdopcionMascotas.Models
+@model EstadoSeguimiento
+@{
+    var (cls, txt) = Model switch
+    {
+        EstadoSeguimiento.Pendiente => ("bg-warning text-dark", "Pendiente"),
+        EstadoSeguimiento.Realizado => ("bg-success", "Realizado"),
+        EstadoSeguimiento.Fallido => ("bg-danger", "Fallido"),
+        EstadoSeguimiento.Reprogramado => ("bg-info text-dark", "Reprogramado"),
+        EstadoSeguimiento.Cancelado => ("bg-secondary", "Cancelado"),
+        _ => ("bg-light text-dark", Model.ToString())
+    };
+}
+<span class="badge @cls">@txt</span>

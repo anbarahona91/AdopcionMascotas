@@ -1,0 +1,80 @@
+﻿/* === Historias: imagenes normalizadas === */
+.historia .ba-card {
+        position: relative;
+        overflow: hidden;
+       
+    /* 💡 CLAVE 1: Altura fija (en píxeles) para TODAS las tarjetas. */
+        height: 280px;
+       
+    /* NO usar aspect-ratio, ya que a veces genera conflictos de altura con el row */
+        background: #f5f5f5;
+        border-top-left-radius: .5rem;
+        border-top-right-radius: .5rem;
+}
+/* Altura un poco mayor en pantallas grandes */
+@media (min-width: 992px) {
+        .historia .ba-card {
+                height: 320px;
+           
+    }
+}
+
+.historia .ba-slider {
+        position: absolute;
+        inset: 0;
+}
+
+/* Las dos imágenes SIEMPRE llenan el contenedor, recortando lo que sobre */
+.historia .ba-img {
+        position: absolute;
+        inset: 0;
+        width: 100% !important;
+        height: 100% !important;
+       
+    /* 💡 CLAVE 2: Recorta la imagen para llenar el contenedor sin deformarla. */
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        border-top-left-radius: .5rem;
+        border-top-right-radius: .5rem;
+}
+
+/* El “después” parte a mitad */
+.historia .ba-after {
+    clip-path: inset(0 0 0 50%);
+}
+
+/* Slider */
+.historia .ba-range {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: .75rem;
+    z-index: 2;
+    width: auto;
+    height: 4px;
+    border-radius: 999px;
+    outline: 0;
+    appearance: none;
+    background: rgba(255,255,255,.6);
+}
+
+    .historia .ba-range::-webkit-slider-thumb {
+        appearance: none;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #0d6efd;
+        border: 2px solid #fff;
+        box-shadow: 0 0 0 1px rgba(0,0,0,.15);
+    }
+
+    .historia .ba-range::-moz-range-thumb {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #0d6efd;
+        border: 2px solid #fff;
+    }
+
+

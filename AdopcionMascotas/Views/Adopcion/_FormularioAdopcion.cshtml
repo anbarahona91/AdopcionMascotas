@@ -1,0 +1,20 @@
+﻿<form asp-controller="Adopcion" asp-action="SeguimientoCrear" method="post" class="row g-2">
+    <input type="hidden" name="idSolicitud" value="@Model.Id" />
+    <div class="col-md-3">
+        <select name="tipo" class="form-select" required>
+            <option value="Llamada">Llamada</option>
+            <option value="Visita">Visita</option>
+            <option value="Mensajeria">Mensajería</option>
+            <option value="Email">Email</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <input type="date" name="fecha" class="form-control" required />
+    </div>
+    <div class="col-md-4">
+        <input type="text" name="notas" class="form-control" placeholder="Notas" maxlength="1000" />
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100">Programar</button>
+    </div>
+</form>

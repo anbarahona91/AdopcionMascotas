@@ -1,0 +1,61 @@
+﻿@using AdopcionMascotas.Models.ViewModels.Seguridad
+@model RutaPermisoViewModel
+@{
+    ViewData["Title"] = Model.Id.HasValue ? "Editar Ruta Protegida" : "Nueva Ruta Protegida";
+}
+
+<!--Notificaciones-->
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="container mt-4" style="max-width: 700px;">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h5><i class="bi bi-shield-lock"></i> @ViewData["Title"]</h5>
+        </div>
+        <div class="card-body">
+            <form method="post" asp-antiforgery="true">
+                @Html.AntiForgeryToken()
+                @if (Model.Id.HasValue)
+                {
+                    <input type="hidden" asp-for="Id" />
+                }
+
+                <div class="mb-3">
+                    <label asp-for="Controlador" class="form-label">Controlador</label>
+                    <input asp-for="Controlador" class="form-control text-uppercase" required />
+                    <small class="form-text text-muted">Ejemplo: <code>Vehiculo</code>, <code>Factura</code>, etc.</small>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Accion" class="form-label">Acción</label>
+                    <input asp-for="Accion" class="form-control text-uppercase" required />
+                    <small class="form-text text-muted">Ejemplo: <code>Index</code>, <code>Editar</code>, etc.</small>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PermisoRequerido" class="form-label">Permiso Requerido</label>
+                    <select asp-for="PermisoRequerido" asp-items="Model.PermisosDisponibles" class="form-select" required>
+                        <option value="">-- Seleccione --</option>
+                    </select>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Volver
+                    </a>
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-check-circle"></i> Guardar Ruta
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

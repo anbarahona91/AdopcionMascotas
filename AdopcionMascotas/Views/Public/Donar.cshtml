@@ -1,0 +1,286 @@
+﻿@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Donar";
+}
+
+<section class="bg-dark text-white position-relative">
+    <div class="container py-5 py-lg-6">
+        <nav class="mb-3" aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-dark m-0">
+                <li class="breadcrumb-item"><a class="link-light" href="/">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Donar</li>
+            </ol>
+        </nav>
+
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold mb-2">Dona y cambia vidas</h1>
+                <p class="lead text-white-50 mb-0">Tu aporte cubre rescates, alimento, medicina y esterilizaciones. ¡Cada quetzal cuenta!</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a class="btn btn-warning btn-lg text-dark" href="#formas"><i class="bi bi-gift-fill"></i> Quiero donar</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="formas" class="container py-5">
+    <ul class="nav nav-pills gap-2 mb-4" id="donarTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="pills-dinero-tab" data-bs-toggle="pill" data-bs-target="#pills-dinero" type="button" role="tab">Dinero</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="pills-especie-tab" data-bs-toggle="pill" data-bs-target="#pills-especie" type="button" role="tab">En especie</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="pills-apadrina-tab" data-bs-toggle="pill" data-bs-target="#pills-apadrina" type="button" role="tab">Apadrina</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="pills-empresas-tab" data-bs-toggle="pill" data-bs-target="#pills-empresas" type="button" role="tab">Empresas</button>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+        <!-- Dinero -->
+        <div class="tab-pane fade show active" id="pills-dinero" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12 col-lg-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <h2 class="h5 mb-3"><i class="bi bi-credit-card-2-front"></i> Transferencia/depósito</h2>
+                            <ul class="list-unstyled small mb-3">
+                                <li class="mb-1"><i class="bi bi-bank"></i> Banco: <strong>Banco Ejemplo</strong></li>
+                                <li class="mb-1"><i class="bi bi-cash-coin"></i> Tipo de cuenta: <strong>Monetaria</strong></li>
+                                <li class="mb-1">
+                                    <i class="bi bi-123"></i> No. de cuenta:
+                                    <code id="cta-num">000-000000-0</code>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary ms-2" data-copy="#cta-num">
+                                        <i class="bi bi-clipboard"></i> Copiar
+                                    </button>
+                                </li>
+                                <li class="mb-1"><i class="bi bi-person-badge"></i> A nombre de: <strong>Amigos de Cuatro Patas</strong></li>
+                                <li class="mb-1"><i class="bi bi-envelope-paper"></i> Correo para comprobante: <a id="correo-don" href="mailto:donaciones@amigoscuatropatas.org">donaciones@amigoscuatropatas.org</a></li>
+                            </ul>
+
+                            <div class="alert alert-warning" role="note">
+                                ¿Necesitas recibo? Envíanos el comprobante y datos de facturación a <a href="mailto:donaciones@amigoscuatropatas.org">donaciones@amigoscuatropatas.org</a>.
+                            </div>
+
+                            <div class="small text-muted">
+                                También aceptamos transferencias internacionales. Escríbenos para instrucciones y Swift/IBAN.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body d-flex flex-column">
+                            <h2 class="h5 mb-3"><i class="bi bi-qr-code-scan"></i> Donación con QR</h2>
+                            <p class="text-muted">Escanea desde tu app bancaria.</p>
+                            <div class="ratio ratio-1x1 rounded bg-body-secondary d-flex align-items-center justify-content-center overflow-hidden">
+                                @* Reemplaza por tu imagen real *@
+                                <img src="~/img/donaciones/qr-transferencia.png" alt="Código QR de donación" onerror="this.style.display='none'">
+                            </div>
+                            <div class="form-text mt-2">Si el QR no aparece, usa la cuenta bancaria listada.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Impacto -->
+            <div class="row g-4 mt-1">
+                <div class="col-12">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h2 class="h6 mb-3">Tu impacto aproximado</h2>
+                            <div class="row row-cols-2 row-cols-lg-4 g-3 text-center">
+                                <div class="col"><div class="p-3 rounded bg-success-subtle"><div class="fw-bold">Q50</div><div class="text-muted small">1 vacuna</div></div></div>
+                                <div class="col"><div class="p-3 rounded bg-success-subtle"><div class="fw-bold">Q100</div><div class="text-muted small">Alimento 1 semana</div></div></div>
+                                <div class="col"><div class="p-3 rounded bg-success-subtle"><div class="fw-bold">Q250</div><div class="text-muted small">Esterilización parcial</div></div></div>
+                                <div class="col"><div class="p-3 rounded bg-success-subtle"><div class="fw-bold">Q500+</div><div class="text-muted small">Cirugía/Rescate</div></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- En especie -->
+        <div class="tab-pane fade" id="pills-especie" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12 col-lg-7">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <h2 class="h5 mb-3"><i class="bi bi-box-seam"></i> Lista de insumos</h2>
+                            <div class="row">
+                                <div class="col-6">
+                                    <ul class="mb-2">
+                                        <li>Concentrado / latas</li>
+                                        <li>Arena para gatos</li>
+                                        <li>Collares, pecheras, correas</li>
+                                        <li>Camas y mantas</li>
+                                    </ul>
+                                </div>
+                                <div class="col-6">
+                                    <ul class="mb-2">
+                                        <li>Antipulgas / desparasitantes</li>
+                                        <li>Gasas, vendas, guantes</li>
+                                        <li>Shampoo medicado</li>
+                                        <li>Transportadoras</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="small text-muted">Si donas medicamentos, por favor verifica fecha de caducidad.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-5">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <h2 class="h5 mb-3"><i class="bi bi-geo-alt"></i> Entrega / envío</h2>
+                            <p class="text-muted mb-2">Centro de acopio: 00 calle 0-00, Zona 0, Ciudad — L–S 9:00–17:00</p>
+                            <div class="ratio ratio-16x9 rounded overflow-hidden">
+                                <iframe title="Mapa de centro de acopio" loading="lazy" src="about:blank"></iframe>
+                            </div>
+                            <div class="small text-muted mt-2">Para coordinar transporte, escríbenos a <a href="mailto:donaciones@amigoscuatropatas.org">donaciones@amigoscuatropatas.org</a>.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Apadrina -->
+        <div class="tab-pane fade" id="pills-apadrina" role="tabpanel">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h2 class="h5 mb-2"><i class="bi bi-star"></i> Programa de apadrinamiento</h2>
+                    <p class="text-muted">Cubre mensualmente el cuidado de una mascota específica (alimento, vacunas y controles). Recibirás actualizaciones periódicas.</p>
+                    <a class="btn btn-outline-primary" href="/apadrina">Quiero apadrinar</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empresas -->
+        <div class="tab-pane fade" id="pills-empresas" role="tabpanel">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h2 class="h5 mb-2"><i class="bi bi-building"></i> Alianzas con empresas</h2>
+                    <p class="text-muted">¿Te gustaría realizar donaciones recurrentes, voluntariados corporativos o campañas conjuntas? Conversemos.</p>
+                    <a class="btn btn-primary" href="mailto:alianzas@amigoscuatropatas.org"><i class="bi bi-envelope"></i> Contactar alianzas</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Formulario para recibo/seguimiento -->
+<section class="container pb-6 pb-lg-7">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <h2 class="h5 mb-3">Solicitar recibo / seguimiento</h2>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success"><i class="bi bi-check-circle"></i> @TempData["Success"]</div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger"><i class="bi bi-x-circle"></i> @TempData["Error"]</div>
+            }
+
+            <form id="frmRecibo" method="post" action="/donar/recibo" novalidate>
+                @Html.AntiForgeryToken()
+
+                <div class="visually-hidden">
+                    <label for="hp">No llenar</label>
+                    <input id="hp" name="hp" type="text" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="Nombre">Nombre completo <span class="text-danger">*</span></label>
+                        <input class="form-control" id="Nombre" name="Nombre" required maxlength="120" />
+                        <div class="invalid-feedback">Ingresa tu nombre.</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="Correo">Correo <span class="text-danger">*</span></label>
+                        <input class="form-control" id="Correo" name="Correo" type="email" required maxlength="120" />
+                        <div class="invalid-feedback">Ingresa un correo válido.</div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label" for="Monto">Monto</label>
+                        <input class="form-control" id="Monto" name="Monto" type="number" min="1" step="0.01" placeholder="Q" />
+                    </div>
+                    <div class="col-12 col-md-8">
+                        <label class="form-label" for="Detalle">Detalle / Observaciones</label>
+                        <input class="form-control" id="Detalle" name="Detalle" maxlength="200" placeholder="Banco, fecha, referencia…" />
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input class="form-check-input" id="Consent" type="checkbox" required />
+                            <label class="form-check-label" for="Consent">Acepto ser contactado respecto a mi donación.</label>
+                            <div class="invalid-feedback">Debes aceptar para enviar.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mt-3">
+                    <button class="btn btn-success" type="submit"><i class="bi bi-send"></i> Enviar</button>
+                    <button class="btn btn-outline-secondary" type="reset">Limpiar</button>
+                    <button class="btn btn-outline-secondary ms-auto" type="button" data-copy="#cta-num"><i class="bi bi-clipboard"></i> Copiar cuenta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Copiar al portapapeles (cuenta / correo)
+        document.querySelectorAll('[data-copy]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = document.querySelector(btn.getAttribute('data-copy'));
+                if (!target) return;
+                const txt = target.tagName === 'A'
+                    ? (target.getAttribute('href') || '').replace('mailto:', '')
+                    : target.textContent;
+                navigator.clipboard.writeText((txt || '').trim())
+                    .then(() => {
+                        const original = btn.innerHTML;
+                        btn.innerHTML = '<i class="bi bi-clipboard-check"></i> Copiado';
+                        setTimeout(() => btn.innerHTML = original, 1500);
+                    });
+            });
+        });
+
+        // Validación Bootstrap para el form de recibo
+        const f = document.getElementById('frmRecibo');
+        f?.addEventListener('submit', (e) => {
+            if ((document.getElementById('hp')?.value || '').trim().length > 0) {
+                e.preventDefault(); return false; // honeypot
+            }
+            if (!f.checkValidity()) { e.preventDefault(); e.stopPropagation(); }
+            f.classList.add('was-validated');
+        });
+    </script>
+}
+
+@* DonateAction JSON-LD (escapa @ con @@) *@
+<script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "DonateAction",
+      "name": "Donar a Amigos de Cuatro Patas",
+      "recipient": {
+        "@@type": "Organization",
+        "name": "Amigos de Cuatro Patas",
+        "email": "donaciones@amigoscuatropatas.org",
+        "url": "https://www.amigoscuatropatas.org"
+      },
+      "target": {
+        "@@type": "EntryPoint",
+        "urlTemplate": "https://www.amigoscuatropatas.org/donar"
+      }
+    }
+</script>

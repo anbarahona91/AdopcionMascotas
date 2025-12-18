@@ -1,0 +1,316 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    var rol = (string)(ViewBag.RolUsuario ?? "Usuario");
+    var nombre = (string)(ViewBag.NombreUsuario ?? "Usuario");
+}
+
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+    <div>
+        <h3 class="mb-0">Hola, @nombre</h3>
+        <small class="text-muted">Panel principal · Rol: <span class="badge bg-secondary">@rol</span></small>
+    </div>
+
+    <div class="d-flex gap-2">
+        @if (rol == "ADMINISTRADOR")
+        {
+            <a asp-controller="Configuracion" asp-action="Index" class="btn btn-outline-dark">
+                <i class="bi bi-gear"></i> Configuración
+            </a>
+            <a asp-controller="ReporteInconveniente" asp-action="Index" class="btn btn-outline-danger">
+                <i class="bi bi-bug"></i> Tickets
+            </a>
+        }
+        else if (rol == "REFUGIO")
+        {
+            <a asp-controller="Mascota" asp-action="Crear" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Nueva mascota
+            </a>
+            <a asp-controller="Adopcion" asp-action="Pendientes" class="btn btn-outline-secondary">
+                <i class="bi bi-inbox"></i> Solicitudes
+            </a>
+        }
+        else if (rol == "ADOPTANTE")
+        {
+            <a asp-controller="Public" asp-action="Adopta" class="btn btn-success">
+                <i class="bi bi-search-heart"></i> Buscar mascotas
+            </a>
+            <a asp-controller="Notificaciones" asp-action="MisNotificaciones" class="btn btn-outline-secondary">
+                <i class="bi bi-bell"></i> Mis notificaciones
+            </a>
+        }
+    </div>
+</div>
+
+<!-- =========================
+     KPIs por ROL
+     ========================= -->
+@if (rol == "ADMINISTRADOR")
+{
+    <div class="row g-3">
+        <div class="col-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-people-fill text-primary fs-3"></i>
+                    <h6 class="mt-2 text-muted">Usuarios</h6>
+                    <h3 class="fw-bold mb-0">@((int?)ViewBag.TotalUsuarios ?? 0)</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-hearts text-warning fs-3"></i>
+                    <h6 class="mt-2 text-muted">Mascotas activas</h6>
+                    <h3 class="fw-bold mb-0">@((int?)ViewBag.MascotasActivas ?? 0)</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-house-heart-fill text-success fs-3"></i>
+                    <h6 class="mt-2 text-muted">Adopciones</h6>
+                    <h3 class="fw-bold mb-0">@((int?)ViewBag.AdopcionesTotales ?? 0)</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-exclamation-octagon-fill text-danger fs-3"></i>
+                    <h6 class="mt-2 text-muted">Alertas</h6>
+                    <h3 class="fw-bold mb-0">@((int?)ViewBag.AlertasSistema ?? 0)</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-12 col-lg-8">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+                    <strong>Evolución de adopciones (últimos 6 meses)</strong>
+                    <small class="text-muted">Tendencia</small>
+                </div>
+                <div class="card-body">
+                    <canvas id="chartLine" aria-label="Gráfico de tendencia de adopciones" role="img"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white border-0">
+                    <strong>Distribución de estado</strong>
+                </div>
+                <div class="card-body">
+                    <canvas id="chartDoughnut" aria-label="Gráfico de distribución de estados" role="img"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex flex-wrap gap-2">
+        <a asp-controller="Usuario" asp-action="Index" class="btn btn-outline-primary">
+            <i class="bi bi-person-gear"></i> Gestión de usuarios
+        </a>
+        <a asp-controller="Rol" asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-shield-lock"></i> Roles y permisos
+        </a>
+        <a asp-controller="Reporte" asp-action="Index" class="btn btn-outline-success">
+            <i class="bi bi-graph-up"></i> Reportes
+        </a>
+        <a asp-controller="Configuracion" asp-action="Index" class="btn btn-outline-dark">
+            <i class="bi bi-gear-fill"></i> Configuración
+        </a>
+    </div>
+}
+else if (rol == "REFUGIO")
+{
+    <div class="row g-3">
+        <div class="col-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-hearts text-warning fs-3"></i>
+                    <h6 class="mt-2 text-muted">Disponibles</h6>
+                    <h3 class="fw-bold mb-0">@((int?)ViewBag.MascotasDisponibles ?? 0)</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-inbox-fill text-warning fs-3"></i>
+                    <h6 class="mt-2 text-muted">Solicitudes</h6>
+                    <h3 class="fw-bold mb-0">@((int?)ViewBag.SolicitudesPendientes ?? 0)</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-house-heart text-success fs-3"></i>
+                    <h6 class="mt-2 text-muted">Finalizadas</h6>
+                    <h3 class="fw-bold mb-0">@((int?)ViewBag.AdopcionesFinalizadas ?? 0)</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-bell-fill text-danger fs-3"></i>
+                    <h6 class="mt-2 text-muted">Alertas</h6>
+                    <h3 class="fw-bold mb-0">@((int?)ViewBag.AlertasRefugio ?? 0)</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-12 col-lg-8">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white border-0">
+                    <strong>Rendimiento del refugio</strong>
+                </div>
+                <div class="card-body">
+                    <canvas id="chartLine" aria-label="Rendimiento del refugio" role="img"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white border-0">
+                    <strong>Estado de mascotas</strong>
+                </div>
+                <div class="card-body">
+                    <canvas id="chartDoughnut" aria-label="Estado de mascotas" role="img"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex flex-wrap gap-2">
+        <a asp-controller="Mascota" asp-action="Index" class="btn btn-outline-primary">
+            <i class="bi bi-paw"></i> Mis mascotas
+        </a>
+        <a asp-controller="Adopcion" asp-action="Pendientes" class="btn btn-outline-warning">
+            <i class="bi bi-hourglass-split"></i> Solicitudes pendientes
+        </a>
+        <a asp-controller="Adopcion" asp-action="Historial" class="btn btn-outline-success">
+            <i class="bi bi-journal-check"></i> Historial de adopciones
+        </a>
+    </div>
+}
+else if (rol == "ADOPTANTE")
+{
+    <div class="row g-3">
+        <div class="col-6 col-lg-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-bookmark-heart text-primary fs-3"></i>
+                    <h6 class="mt-2 text-muted">Seguimientos</h6>
+                    <h3 class="fw-bold mb-0">@((int?)ViewBag.Seguimientos ?? 0)</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-bell text-warning fs-3"></i>
+                    <h6 class="mt-2 text-muted">Notificaciones</h6>
+                    <h3 class="fw-bold mb-0">@((int?)ViewBag.AlertasRefugio ?? 0)</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-search-heart text-success fs-3"></i>
+                    <h6 class="mt-2 text-muted">Explorar</h6>
+                    <h3 class="fw-bold mb-2">Mascotas</h3>
+                    <a asp-controller="Public" asp-action="Adopta" class="btn btn-success btn-sm rounded-pill">
+                        <i class="bi bi-search"></i> Ver catálogo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white border-0 d-flex align-items-center justify-content-between">
+                    <strong>Actividad reciente</strong>
+                    <small class="text-muted">Seguimientos y alertas</small>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-0">No hay actividad reciente por ahora.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-info d-flex align-items-center" role="alert">
+        <i class="bi bi-info-circle me-2"></i>
+        Bienvenido. Tu rol aún no tiene panel específico.
+    </div>
+}
+
+@* /* ====== SCRIPTS: Chart.js sólo si es ADMIN o REFUGIO ====== */ *@
+@if (rol == "ADMINISTRADOR" || rol == "REFUGIO")
+{
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9HfA4m6hQf3wz5mE6XwMZK2kM0dQyqKJ5BtQ8mxdvX3K7mOQv5mCwz+0s7oZ3qj8" crossorigin="anonymous"></script>
+    <script>
+        (function () {
+            // Datos mínimos para que no truene si viene null
+            const totAdop = @((int?)ViewBag.AdopcionesTotales ?? 0);
+            const mascAct = @((int?)ViewBag.MascotasActivas ?? ((int?)ViewBag.MascotasDisponibles ?? 0));
+            const alerts  = @((int?)ViewBag.AlertasSistema ?? ((int?)ViewBag.AlertasRefugio ?? 0));
+
+            // Line chart (tendencia ficticia con base en totAdop)
+            const lineCtx = document.getElementById('chartLine');
+            if (lineCtx) {
+                const base = Math.max(0, totAdop - 5);
+                new Chart(lineCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['-5m', '-4m', '-3m', '-2m', '-1m', 'Hoy'],
+                        datasets: [{
+                            label: 'Adopciones',
+                            data: [base, base+1, base+2, base+3, base+4, totAdop],
+                            tension: 0.35
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { display: false } },
+                        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+                    }
+                });
+            }
+
+            // Doughnut chart (distribución simple)
+            const doughCtx = document.getElementById('chartDoughnut');
+            if (doughCtx) {
+                const disp = mascAct;
+                const adop = Math.min(totAdop, mascAct + totAdop) || 0;
+                const pend = Math.max(0, alerts);
+                new Chart(doughCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Disponibles', 'Adoptadas', 'Pendientes/Alertas'],
+                        datasets: [{
+                            data: [disp, adop, pend]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { position: 'bottom' } },
+                        cutout: '60%'
+                    }
+                });
+            }
+        })();
+    </script>
+}

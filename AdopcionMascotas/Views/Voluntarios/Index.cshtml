@@ -1,0 +1,99 @@
+﻿@model AdopcionMascotas.Models.ViewModels.VoluntarioListadoViewModel
+@{
+    Layout = "_Layout"; 
+    ViewData["Title"] = "Voluntariado";
+}
+<section class="container-fluid py-3">
+    <h2 class="mb-3">Solicitudes de Voluntariado</h2>
+
+    <form class="row g-2 mb-3">
+        <div class="col-md-4">
+            <input name="Q" value="@Model.Filtro.Q" class="form-control" placeholder="Buscar por nombre/correo/teléfono" />
+        </div>
+        <div class="col-md-3">
+            @{
+                var estados = Enum.GetValues(typeof(AdopcionMascotas.Models.EstadoVoluntario))
+                .Cast<AdopcionMascotas.Models.EstadoVoluntario>();
+                var sel = Model.Filtro.Estado; // nullable
+            }
+            <select name="Estado" class="form-select">
+                <option value="">(Todos los estados)</option>
+                @foreach (var e in estados)
+                {
+                    if (sel.HasValue && sel.Value == e)
+                    {
+                        <option value="@e" selected>@e</option>
+                    }
+                    else
+                    {
+                        <option value="@e">@e</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <input type="number" min="1" name="Pagina" value="@Model.Filtro.Pagina" class="form-control" />
+        </div>
+        <div class="col-md-3 d-grid d-md-block">
+            <button class="btn btn-primary me-2">Filtrar</button>
+            <a class="btn btn-outline-secondary" href="@Url.Action("Index")">Limpiar</a>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-sm align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Fecha</th>
+                    <th>Nombre</th>
+                    <th>Contacto</th>
+                    <th>Disponibilidad</th>
+                    <th>Refugio</th>
+                    <th>Estado</th>
+                    <th style="width:1%"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var v in Model.Items)
+                {
+                    <tr>
+                        <td>@v.FechaCreacion.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>@v.NombreCompleto</td>
+                        <td>
+                            <div>@v.Correo</div>
+                            <small class="text-muted">@v.Telefono</small>
+                        </td>
+                        <td>@v.Disponibilidad</td>
+                        <td>@(v.IdRefugio?.ToString() ?? "-")</td>
+                        <td>
+                            <span class="badge bg-@(
+                                v.Estado == EstadoVoluntario.Pendiente ? "warning" :
+                                v.Estado == EstadoVoluntario.Aprobado ? "success" :
+                                v.Estado == EstadoVoluntario.Rechazado ? "danger" : "secondary"
+                            )">@v.Estado</span>
+                        </td>
+                        <td>
+                            <a class="btn btn-sm btn-outline-primary" href="@Url.Action("Detalle", new { id = v.Id })">Ver</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Paginación mínima -->
+    @{
+        var totalPaginas = (int)Math.Ceiling((double)Model.Total / Model.Filtro.TamPagina);
+        if (totalPaginas < 1) totalPaginas = 1;
+    }
+    <div class="d-flex justify-content-between align-items-center mt-2">
+        <small>Total: @Model.Total</small>
+        <div>
+            <a class="btn btn-sm btn-outline-secondary @(Model.Filtro.Pagina <= 1 ? "disabled" : "")"
+               href="@Url.Action("Index", new { Q=Model.Filtro.Q, Estado=Model.Filtro.Estado, Pagina=Model.Filtro.Pagina-1 })">Anterior</a>
+            <span class="mx-2">Página @Model.Filtro.Pagina de @totalPaginas</span>
+            <a class="btn btn-sm btn-outline-secondary @(Model.Filtro.Pagina >= totalPaginas ? "disabled" : "")"
+               href="@Url.Action("Index", new { Q=Model.Filtro.Q, Estado=Model.Filtro.Estado, Pagina=Model.Filtro.Pagina+1 })">Siguiente</a>
+        </div>
+    </div>
+</section>

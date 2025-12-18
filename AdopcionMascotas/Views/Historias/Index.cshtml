@@ -1,0 +1,108 @@
+﻿@model IEnumerable<AdopcionMascotas.Models.HistoriaExito>
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Historias - Administración";
+    var q = (string?)ViewBag.Q ?? "";
+    var estado = (string?)ViewBag.Estado ?? "";
+    var total = (int?)ViewBag.Total ?? Model.Count();
+    string estadoBadge(string s) => s switch
+    {
+        "PUBLICADA" => "success",
+        "PENDIENTE" => "warning",
+        "BORRADOR" => "secondary",
+        "RECHAZADA" => "danger",
+        _ => "light"
+    };
+}
+
+@await Html.PartialAsync("_AlertsTempData")
+
+<section class="container py-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="mb-0">Historias (Admin)</h2>
+        <a class="btn btn-success" href="/historias/crear"><i class="bi bi-plus-lg"></i> Nueva</a>
+    </div>
+
+    <form method="get" class="card border-0 shadow-sm mb-3">
+        <div class="card-body row g-2 align-items-end">
+            <div class="col-md-6">
+                <label class="form-label">Buscar</label>
+                <input name="q" value="@q" class="form-control" placeholder="Nombre mascota, adoptante, resumen..." />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Estado</label>
+                <select name="estado" class="form-select">
+                    <option value="">(Todos)</option>
+                    @foreach (var e in new[] { "BORRADOR", "PENDIENTE", "PUBLICADA", "RECHAZADA" })
+                    {
+                        <option value="@e" selected="@(estado == e)">@e</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3 text-md-end">
+                <button class="btn btn-primary"><i class="bi bi-search"></i> Filtrar</button>
+            </div>
+        </div>
+    </form>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table align-middle m-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th style="width:80px;">ID</th>
+                            <th>Mascota</th>
+                            <th>Especie</th>
+                            <th>Adoptante</th>
+                            <th>Fecha adopción</th>
+                            <th>Estado</th>
+                            <th style="width:220px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var h in Model)
+                        {
+                            <tr>
+                                <td>@h.Id</td>
+                                <td>@h.NombreMascota<br /><small class="text-muted">@h.Resumen</small></td>
+                                <td>@h.Especie</td>
+                                <td>@h.AdoptanteNombre</td>
+                                <td>@(h.FechaAdopcion?.ToString("yyyy-MM-dd") ?? "-")</td>
+                                <td><span class="badge text-bg-@estadoBadge(h.Estado)">@h.Estado</span></td>
+                                <td class="text-end">
+                                    <a class="btn btn-sm btn-outline-secondary" href="/historias/@h.Id" target="_blank"><i class="bi bi-box-arrow-up-right"></i></a>
+                                    <a class="btn btn-sm btn-outline-primary" href="/historias/editar/@h.Id"><i class="bi bi-pencil-square"></i> Editar</a>
+                                    @if (h.Estado != "PUBLICADA")
+                                    {
+                                        <form method="post" action="/historias/aprobar/@h.Id" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <button class="btn btn-sm btn-success"><i class="bi bi-check2-circle"></i> Publicar</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <form method="post" action="/historias/rechazar/@h.Id" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <button class="btn btn-sm btn-warning"><i class="bi bi-arrow-counterclockwise"></i> Despublicar</button>
+                                        </form>
+                                    }
+                                    <form method="post" action="/historias/eliminar/@h.Id" class="d-inline" onsubmit="return confirm('¿Eliminar esta historia?');">
+                                        @Html.AntiForgeryToken()
+                                        <button class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        @if (!Model.Any())
+                        {
+                            <tr><td colspan="7" class="text-center text-muted py-5">Sin resultados.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer small text-muted">Total: @total</div>
+    </div>
+</section>

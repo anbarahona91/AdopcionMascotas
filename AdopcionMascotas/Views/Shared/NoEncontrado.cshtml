@@ -1,0 +1,14 @@
+﻿@{
+    ViewData["Title"] = "Página no encontrada";
+}
+
+<div class="container text-center mt-5">
+    <img src="~/img/Error/Problema.png" alt="Error - Problema detectado" class="img-fluid mb-4" style="max-width: 800px;" />
+    <h1 class="display-5 fw-bold text-danger">¡Oops! Página no encontrada</h1>
+    <p class="lead mt-3">El recurso que estás buscando no existe, fue movido o está temporalmente fuera de servicio.</p>
+    <p class="text-muted">Verifica que la URL sea correcta o vuelve al inicio para continuar navegando.</p>
+
+    <a asp-action="Index" asp-controller="Home" class="btn btn-primary btn-sm mt-3">
+        <i class="bi bi-house-door-fill me-1"></i> Volver al Inicio
+    </a>
+</div>

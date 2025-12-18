@@ -1,0 +1,149 @@
+﻿@using System.Globalization
+@using AdopcionMascotas.Helpers
+@inject AdopcionMascotas.Interfaces.IRepositorioConfiguracion RepositorioConfiguracion
+@{
+    var config = await RepositorioConfiguracion.ObtenerConfiguracion();
+    var favicon = string.IsNullOrWhiteSpace(config?.FaviconRuta) ? "favicon.png" : config!.FaviconRuta;
+    var nombreSistema = !string.IsNullOrWhiteSpace(ViewBag.NombreSistema) ? (string)ViewBag.NombreSistema
+                     : (!string.IsNullOrWhiteSpace(config?.NombreSistema) ? config!.NombreSistema : "Amigos de Cuatro Patas");
+    var logoNavbar = !string.IsNullOrWhiteSpace(ViewBag.LogoNavbar) ? (string)ViewBag.LogoNavbar
+                   : (!string.IsNullOrWhiteSpace(config?.LogoNavbar) ? config!.LogoNavbar : "LogoNavBar.png");
+}
+
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentUICulture.Name">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@(ViewData["Title"] ?? "Inicio") - @nombreSistema</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="icon" type="image/png" href="~/@favicon" />
+
+    @RenderSection("Estilos", required: false)
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- AntiForgery oculto (como en el ejemplo) -->
+    <form id="antiForgeryForm" style="display:none;">
+        @Html.AntiForgeryToken()
+    </form>
+
+    <header>
+        <!-- Igual al ejemplo: navbar claro, delgado, con borde y sombra -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm py-0 navbar-public">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="@Url.Content("~/")" title="@nombreSistema">
+                    <img src="~/img/Logos/@logoNavbar" alt="Logo" class="logo-navbar" style="max-height:50px;">
+                    <span class="fw-semibold text-dark">@nombreSistema</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navPublic"
+                        aria-controls="navPublic" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div id="navPublic" class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="@Url.Content("~/")">
+                                <i class="bi bi-house"></i> Inicio
+                            </a>
+                        </li>
+
+                        @if (
+                                                Html.TienePermiso("Adopcion.Pendientes") ||
+                                                Html.TienePermiso("Adopcion.MisSolicitudes") ||
+                                                User.IsInRole("REFUGIO") || User.IsInRole("ADMINISTRADOR")
+                                                )
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-dark" href="#" id="navbarAdopciones" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-heart"></i> Adopciones
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="navbarAdopciones">
+
+                                    @* Mis solicitudes (útil si el backoffice también lo usa) *@
+                                    @if (Html.TienePermiso("Adopcion.MisSolicitudes"))
+                                    {
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="Adopcion" asp-action="MisSolicitudes">
+                                                <i class="bi bi-card-checklist me-1"></i> Mis Solicitudes
+                                            </a>
+                                        </li>
+                                    }
+                                </ul>
+                            </li>
+                        }
+
+                        <li class="nav-item"><a class="nav-link text-dark" href="@Url.Content("~/adopta")">Adopta</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" href="@Url.Content("~/mision")">Misión</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" href="@Url.Content("~/como-ayudar")">Cómo ayudar</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" href="@Url.Content("~/historia")">Historias</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" href="@Url.Content("~/contacto")">Contacto</a></li>
+                    </ul>
+
+                    <!-- Menú de usuario a la derecha (igual esquema del ejemplo) -->
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        @if (User?.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-dark" href="#" id="navbarUsuario" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-person-circle"></i> @User.Identity!.Name
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarUsuario">
+                                    <li><a class="dropdown-item" href="@Url.Action("Index", "Home")"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("MisNotificaciones", "Notificaciones")"><i class="bi bi-bell me-2"></i> Notificaciones</a></li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li>
+                                        <form asp-controller="Login" asp-action="CerrarSesion" method="post" class="dropdown-item p-0">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-link dropdown-item text-start">
+                                                <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                                            </button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item d-flex align-items-center gap-2">
+                                @{
+                                    var returnUrl = (Context?.Request?.Path + Context?.Request?.QueryString).ToString();
+                                }
+                                <a class="btn btn-outline-secondary rounded-pill"
+                                   href="@Url.Action("Index", "Login", new { returnUrl })"
+                                   title="Iniciar Sesión">
+                                    <i class="bi bi-box-arrow-in-right me-1"></i> Iniciar sesión
+                                </a>
+
+                                <a class="btn btn-success rounded-pill" href="@Url.Action("Registrar", "Usuario")">
+                                    <i class="bi bi-person-plus me-1"></i> Crear cuenta
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="flex-grow-1">
+        @RenderBody()
+    </main>
+
+    <footer class="bg-dark text-light mt-auto">
+        <div class="container py-4 text-center small">
+            <p class="mb-2">&copy; @DateTime.Now.Year - @nombreSistema</p>
+            <p class="mb-1"><i class="bi bi-geo-alt-fill"></i> Amatitlán, Guatemala, C.A.</p>
+            <p class="mb-0"><i class="bi bi-telephone-fill"></i> +(502) 5954 8817</p>
+        </div>
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

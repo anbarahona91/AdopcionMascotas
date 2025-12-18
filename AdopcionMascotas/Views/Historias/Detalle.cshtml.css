@@ -1,0 +1,33 @@
+﻿/* Mini estilos para el slider; puedes moverlos a tu CSS global */
+.ba-card {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 .25rem .75rem rgba(0,0,0,.1)
+}
+
+.ba-slider {
+    position: relative
+}
+
+.ba-img {
+    display: block;
+    width: 100%;
+    height: auto
+}
+
+.ba-after {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 0 0 50%)
+}
+
+.ba-range {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1rem;
+    margin: 0 auto;
+    width: min(480px,80%);
+    z-index: 2
+}

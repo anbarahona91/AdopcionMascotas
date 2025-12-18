@@ -1,0 +1,77 @@
+﻿@model AdopcionMascotas.Models.ViewModels.RefugioFormularioViewModel
+<div class="row g-3">
+    <div class="col-md-6">
+        <label class="form-label">Nombre*</label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Alias Público</label>
+        <input asp-for="AliasPublico" class="form-control" />
+    </div>
+
+    <div class="col-12">
+        <label class="form-label">Descripción</label>
+        <textarea asp-for="Descripcion" rows="3" class="form-control"></textarea>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label">Teléfono</label>
+        <input asp-for="Telefono" class="form-control" />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Email</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Sitio Web</label>
+        <input asp-for="SitioWeb" class="form-control" />
+    </div>
+
+    <div class="col-md-8">
+        <label class="form-label">Dirección</label>
+        <input asp-for="Direccion" class="form-control" />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Departamento</label>
+        <input asp-for="Departamento" class="form-control" />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Municipio</label>
+        <input asp-for="Municipio" class="form-control" />
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label">Capacidad (animales)</label>
+        <input asp-for="CapacidadAnimal" class="form-control" type="number" min="0" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Estado*</label>
+        <select asp-for="Estado" class="form-select">
+            <option value="ACTIVO">ACTIVO</option>
+            <option value="INACTIVO">INACTIVO</option>
+        </select>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Logo</label>
+        <input asp-for="LogoArchivo" type="file" class="form-control" />
+        @if (!string.IsNullOrWhiteSpace(Model.LogoRuta))
+        {
+            <small class="text-muted d-block mt-1">Actual: @Model.LogoRuta</small>
+        }
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label">Facebook</label>
+        <input asp-for="FacebookUrl" class="form-control" />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Instagram</label>
+        <input asp-for="InstagramUrl" class="form-control" />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">WhatsApp</label>
+        <input asp-for="Whatsapp" class="form-control" />
+    </div>
+</div>

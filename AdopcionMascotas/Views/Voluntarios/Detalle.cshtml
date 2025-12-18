@@ -1,0 +1,62 @@
+﻿@model AdopcionMascotas.Models.VoluntarioSolicitud
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Detalle de Solicitud";
+}
+<section class="container py-3">
+    <h3 class="mb-3">Solicitud #@Model.Id</h3>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title mb-2">@Model.NombreCompleto</h5>
+                    <div><strong>Correo:</strong> @Model.Correo</div>
+                    <div><strong>Teléfono:</strong> @Model.Telefono</div>
+                    <div><strong>Dep/Muni:</strong> @Model.Departamento / @Model.Municipio</div>
+                    <div><strong>Disponibilidad:</strong> @Model.Disponibilidad</div>
+                    <div><strong>Áreas de interés:</strong> @Model.AreasInteres</div>
+                    <div class="mt-2"><strong>Mensaje:</strong><br /> @Model.Mensaje</div>
+                    <div class="mt-2"><strong>Refugio:</strong> @(Model.IdRefugio?.ToString() ?? "-")</div>
+                    <div class="mt-2"><strong>Estado:</strong> @Model.Estado</div>
+                    <small class="text-muted">Creado: @Model.FechaCreacion | Últ. act: @Model.FechaActualizacion</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Acciones</h5>
+                    <form asp-action="AsignarRefugio" method="post" class="mb-2 d-flex gap-2">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <input type="number" name="idRefugio" class="form-control" placeholder="IdRefugio (opcional)" value="@Model.IdRefugio" />
+                        <button class="btn btn-outline-primary">Asignar Refugio</button>
+                    </form>
+
+                    <form asp-action="CambiarEstado" method="post" class="d-flex gap-2">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <select name="estado" class="form-select">
+                            <option value="Pendiente" selected="@(Model.Estado == EstadoVoluntario.Pendiente)">Pendiente</option>
+                            <option value="Aprobado" selected="@(Model.Estado == EstadoVoluntario.Aprobado)">Aprobado</option>
+                            <option value="Rechazado" selected="@(Model.Estado == EstadoVoluntario.Rechazado)">Rechazado</option>
+                            <option value="Archivado" selected="@(Model.Estado == EstadoVoluntario.Archivado)">Archivado</option>
+                        </select>
+                        <button class="btn btn-success">Guardar</button>
+                    </form>
+
+                    <form asp-action="Archivar" method="post" class="mt-2">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <button class="btn btn-outline-secondary" onclick="return confirm('¿Archivar esta solicitud?')">Archivar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    @if (TempData["Msg"] is string msg)
+    {
+        <div class="alert alert-info mt-3 mb-0">@msg</div>
+    }
+</section>

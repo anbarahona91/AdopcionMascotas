@@ -1,0 +1,128 @@
+﻿@using AdopcionMascotas.Helpers
+@model RutaPermisoIndexViewModel
+@{
+    ViewData["Title"] = "Rutas Protegidas";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg mt-3">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0"><i class="bi bi-sign-turn-slight-right"></i> Rutas Protegidas</h5>
+            <div class="d-flex gap-2">
+                @if (Html.TienePermiso("RutaPermiso.Sincronizar"))
+                {
+                    <form asp-action="Sincronizar" method="post" class="mb-0">
+                        @Html.AntiForgeryToken()
+                        <button class="btn btn-success btn-outline-light btn-sm">
+                            <i class="bi bi-arrow-repeat"></i> Sincronizar rutas automáticamente
+                        </button>
+                    </form>
+                }
+                @if (Html.TienePermiso("RutaPermiso.Crear"))
+                {
+                    <form asp-action="Crear" method="post" class="mb-0">
+                        @Html.AntiForgeryToken()
+                        <button class="btn btn-secondary btn-outline-light btn-sm">
+                            <i class="bi bi-plus-circle"></i> Crear manualmente
+                        </button>
+                    </form>
+                }
+            </div>
+        </div>
+
+        <div class="card-body">
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">@TempData["Success"]</div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">@TempData["Error"]</div>
+            }
+
+            @if (Html.TienePermiso("RutaPermiso.GuardarPermisos"))
+            {
+                <form asp-action="GuardarPermisos" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <input type="text" id="filtroRutas" class="form-control" placeholder="🔍 Filtrar por controlador, acción o permiso..." />
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-sm table-striped align-middle">
+                            <thead class="table-dark text-center">
+                                <tr class="text-center">
+                                    <th>#</th>
+                                    <th>Controlador</th>
+                                    <th>Acción</th>
+                                    <th>Permiso Requerido</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 0; i < Model.Rutas.Count; i++)
+                                {
+                                    <tr class="text-center">
+                                        <td>@(i + 1)</td>
+                                        <td>@Model.Rutas[i].Controlador</td>
+                                        <td>@Model.Rutas[i].Accion</td>
+                                        <td>
+                                            <input type="hidden" name="Rutas[@i].Id" value="@Model.Rutas[i].Id" />
+                                            <input type="hidden" name="Rutas[@i].Controlador" value="@Model.Rutas[i].Controlador" />
+                                            <input type="hidden" name="Rutas[@i].Accion" value="@Model.Rutas[i].Accion" />
+
+                                            <select name="Rutas[@i].PermisoRequerido" class="form-select form-select-sm">
+                                                <option value="">-- Ninguno --</option>
+                                                @foreach (var permiso in Model.PermisosDisponibles)
+                                                {
+                                                    <option value="@permiso.Value" selected="@(permiso.Value == Model.Rutas[i].PermisoRequerido)">
+                                                        @permiso.Text
+                                                    </option>
+                                                }
+                                            </select>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-3">
+                        <button type="submit" class="btn btn-success btn-sm">
+                            <i class="bi bi-save2"></i> Guardar Cambios
+                        </button>
+                    </div>
+                </form>
+            }
+            else
+            {
+                <div class="alert alert-warning">
+                    <i class="bi bi-shield-lock"></i> No tienes permisos para modificar rutas protegidas.
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const inputFiltro = document.getElementById("filtroRutas");
+            const filas = document.querySelectorAll("tbody tr");
+
+            inputFiltro.addEventListener("input", function () {
+                const valor = this.value.toLowerCase();
+
+                filas.forEach(fila => {
+                    const controlador = fila.cells[1].innerText.toLowerCase();
+                    const accion = fila.cells[2].innerText.toLowerCase();
+                    const permiso = fila.cells[3].querySelector("select").selectedOptions[0].text.toLowerCase();
+
+                    const coincide = controlador.includes(valor) || accion.includes(valor) || permiso.includes(valor);
+                    fila.style.display = coincide ? "" : "none";
+                });
+            });
+        });
+    </script>
+}
+

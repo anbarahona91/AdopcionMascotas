@@ -1,0 +1,8 @@
+﻿@using AdopcionMascotas.Models
+@model SolicitudAdopcion
+<form asp-controller="Adopcion" asp-action="Cancelar" method="post" class="d-inline">
+    <input type="hidden" name="idSolicitud" value="@Model.Id" />
+    <button class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-slash-circle me-1"></i> Cancelar
+    </button>
+</form>

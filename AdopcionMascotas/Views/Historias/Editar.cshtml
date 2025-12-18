@@ -1,0 +1,65 @@
+﻿@model AdopcionMascotas.Models.ViewModels.HistoriaFormularioViewModel
+@{
+    Layout = "_Layout";
+    var esNuevo = !Model.Id.HasValue;
+    ViewData["Title"] = esNuevo ? "Nueva historia" : $"Editar historia #{Model.Id}";
+}
+
+<section class="container py-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="mb-0">@ViewData["Title"]</h2>
+        <div>
+            <a class="btn btn-outline-secondary" href="/historias/"><i class="bi bi-arrow-left"></i> Volver</a>
+        </div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="card border-0 shadow-sm">
+        @Html.AntiForgeryToken()
+        <div class="card-body">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            @await Html.PartialAsync("~/Views/Historias/_FormularioHistorias.cshtml", Model)
+
+            <div class="row g-3 mt-1">
+                <div class="col-md-4">
+                    <label class="form-label">Estado</label>
+                    <select asp-for="Estado" class="form-select">
+                        <option>BORRADOR</option>
+                        <option>PENDIENTE</option>
+                        <option>PUBLICADA</option>
+                        <option>RECHAZADA</option>
+                    </select>
+                </div>
+                <div class="col-md-8">
+                    <label class="form-label">Slug (opcional)</label>
+                    <input asp-for="Slug" class="form-control" placeholder="mi-perrito-feliz-2025" />
+                </div>
+            </div>
+        </div>
+        <div class="card-footer d-flex gap-2">
+            <a href="/historias/" class="btn btn-outline-secondary"><i class="bi bi-x-circle"></i> Cancelar</a>
+            <button type="submit" class="btn btn-primary ms-auto"><i class="bi bi-save"></i> Guardar</button>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Previews si adjuntan nuevas imágenes
+        const bindPreview = (inputId, imgId) => {
+            const input = document.getElementById(inputId);
+            const img = document.getElementById(imgId);
+            if (!input || !img) return;
+            input.addEventListener('change', ev => {
+                const f = ev.target.files?.[0];
+                if (!f) { img.classList.add('d-none'); return; }
+                const r = new FileReader();
+                r.onload = e => { img.src = e.target.result; img.classList.remove('d-none'); };
+                r.readAsDataURL(f);
+            });
+        };
+        bindPreview('FotoAntes','prevAntes');
+        bindPreview('FotoDespues','prevDespues');
+    </script>
+}

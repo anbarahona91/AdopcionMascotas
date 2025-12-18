@@ -1,0 +1,137 @@
+﻿@model AdopcionMascotas.Models.ViewModels.ReporteInconvenienteViewModel
+
+<div class="card-body">
+
+    <!-- Mensajes -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            <i class="bi bi-check-circle-fill"></i> @TempData["Success"]
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            <i class="bi bi-x-circle-fill"></i> @TempData["Error"]
+        </div>
+    }
+
+    <p class="text-muted">Utiliza este formulario para reportar errores, sugerencias o cualquier problema técnico que hayas encontrado mientras usabas el sistema.</p>
+
+    <form asp-action="Reportar" asp-controller="ReporteInconveniente" id="formReporte" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+        @Html.AntiForgeryToken()
+        <!-- Anónimo -->
+        <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox" asp-for="EsAnonimo" id="anonimoSwitch">
+            <label class="form-check-label" for="anonimoSwitch"><strong>Enviar reporte de forma anónima</strong></label>
+        </div>
+
+        <!-- Nombre -->
+        <div class="mb-3">
+            <label asp-for="Nombre" class="form-label"><strong>Nombre</strong></label>
+            <input asp-for="Nombre" class="form-control" placeholder="Tu nombre completo" />
+            <span asp-validation-for="Nombre" class="text-danger"></span>
+        </div>
+
+        <!-- Correo -->
+        <div class="mb-3">
+            <label asp-for="Correo" class="form-label"><strong>Correo electrónico</strong></label>
+            <input asp-for="Correo" class="form-control" placeholder="tucorreo@ejemplo.com" />
+            <span asp-validation-for="Correo" class="text-danger"></span>
+        </div>
+
+        <!-- Categoría -->
+        <div class="mb-3">
+            <label asp-for="Categoria" class="form-label"><strong>Categoría del problema</strong></label>
+            <select asp-for="Categoria" class="form-select" required>
+                <option value="">-- Selecciona una categoría --</option>
+                <option>Error del sistema</option>
+                <option>Sugerencia de mejora</option>
+                <option>Problema visual/UI</option>
+                <option>Rendimiento o lentitud</option>
+                <option>Otro</option>
+            </select>
+            <span asp-validation-for="Categoria" class="text-danger"></span>
+        </div>
+
+        <!-- Descripción -->
+        <div class="mb-3">
+            <label asp-for="Descripcion" class="form-label"><strong>Descripción detallada</strong></label>
+            <textarea asp-for="Descripcion" class="form-control" rows="5" placeholder="Describe claramente el problema, cómo ocurrió, en qué módulo estabas, etc." required></textarea>
+            <span asp-validation-for="Descripcion" class="text-danger"></span>
+        </div>
+
+        <!-- Archivo -->
+        <div class="mb-3">
+            <label asp-for="ArchivoAdjunto" class="form-label"><strong>Adjuntar captura de pantalla (opcional)</strong></label>
+            <input asp-for="ArchivoAdjunto" type="file" class="form-control" accept="image/*" />
+            <small class="form-text text-muted">Puedes adjuntar una imagen que muestre el inconveniente.</small>
+        </div>
+
+        <!-- URL -->
+        <input type="hidden" asp-for="UrlVista" id="urlActual" />
+
+        <!-- Botones -->
+        <div class="d-flex justify-content-end">
+            <button type="button" class="btn btn-secondary me-2" onclick="history.back()">
+                <i class="bi bi-arrow-left"></i> Cancelar
+            </button>
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-send-fill"></i> Enviar Reporte
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- Scripts -->
+<script>
+    // Capturar URL actual
+    document.getElementById("urlActual").value = window.location.href;
+
+    // Ocultar campos si se activa el modo anónimo
+    document.getElementById("anonimoSwitch").addEventListener("change", function () {
+        const anonimo = this.checked;
+        document.getElementById("grupoNombre").style.display = anonimo ? "none" : "block";
+        document.getElementById("grupoCorreo").style.display = anonimo ? "none" : "block";
+        document.querySelector('[name="Nombre"]').disabled = anonimo;
+        document.querySelector('[name="Correo"]').disabled = anonimo;
+    });
+</script>
+
+<!-- AJAX opcional -->
+<script>
+        document.addEventListener("DOMContentLoaded", function () {
+        const form = document.querySelector("#formReporte");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault(); // ✅ Interceptar el submit por JS
+
+            const formData = new FormData(form);
+
+            fetch(form.action, {
+                method: "POST",
+                body: formData,
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest" // 
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.exito) {
+                    alert(data.mensaje); // Puedes usar SweetAlert o toast si querés
+                    form.reset();
+
+                    // Cerrar modal si aplica
+                    const modal = bootstrap.Modal.getInstance(document.getElementById("modalReporteInconveniente"));
+                    if (modal) modal.hide();
+                } else {
+                    alert("Ocurrió un error: " + data.mensaje);
+                }
+            })
+            .catch(error => {
+                console.error("Error de conexión:", error);
+                alert("No se pudo enviar el reporte.");
+            });
+        });
+    });
+</script>

@@ -1,0 +1,5 @@
+﻿@{
+    // Si el usuario está autenticado, usa el layout interno con menús ( _Layout )
+    // Si no, usa el layout público ( _PublicLayout )
+    Layout = User?.Identity?.IsAuthenticated == true ? "_Layout" : "_PublicLayout";
+}

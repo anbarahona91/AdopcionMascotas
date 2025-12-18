@@ -1,0 +1,267 @@
+﻿@model IEnumerable<AdopcionMascotas.Models.ViewModels.HistoriaPublicaDto>
+@using System.Text.Encodings.Web
+
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Historias felices";
+
+    var items = Model ?? Enumerable.Empty<AdopcionMascotas.Models.ViewModels.HistoriaPublicaDto>();
+    var total = items.Count();
+
+    // Años para el filtro: si vienen desde el controlador, úsalos; si no, calcúlalos del modelo.
+    var anios = (ViewBag.Anios as IEnumerable<int>)
+                ?? items.Where(x => x.Anio.HasValue).Select(x => x.Anio!.Value).Distinct().OrderByDescending(x => x);
+
+    var enc = JavaScriptEncoder.Default;
+}
+
+<section class="bg-dark text-white position-relative">
+    <div class="container py-5 py-lg-6">
+        <nav class="mb-3" aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-dark m-0">
+                <li class="breadcrumb-item"><a class="link-light" href="/">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Historias felices</li>
+            </ol>
+        </nav>
+
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold mb-2">Historias felices</h1>
+                <p class="lead text-white-50 mb-0">Antes y después de adopciones responsables que nos llenan de alegría.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a class="btn btn-success btn-lg" href="/historias/compartir">
+                    <i class="bi bi-upload"></i> Compartir mi historia
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <!-- Filtros -->
+    <form class="card border-0 shadow-sm mb-4" role="search" aria-label="Filtrar historias" id="frmFiltros">
+        <div class="card-body">
+            <div class="row g-3 align-items-end">
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="q">Búsqueda</label>
+                    <input id="q" type="search" class="form-control" placeholder="Nombre de la mascota, adoptante o descripción…" />
+                </div>
+                <div class="col-6 col-md-3">
+                    <label class="form-label" for="especie">Especie</label>
+                    <select id="especie" class="form-select">
+                        <option value="">Todas</option>
+                        <option>Perro</option>
+                        <option>Gato</option>
+                        <option>Otro</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-3">
+                    <label class="form-label" for="anio">Año</label>
+                    <select id="anio" class="form-select">
+                        <option value="">Todos</option>
+                        @foreach (var a in anios)
+                        {
+                            <option>@a</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="d-flex gap-2 mt-3">
+                <button type="button" class="btn btn-outline-secondary" id="btnLimpiar">
+                    <i class="bi bi-x-circle"></i> Limpiar filtros
+                </button>
+                <div class="ms-auto small text-muted">
+                    <i class="bi bi-info-circle"></i> Los filtros se aplican en la página.
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <!-- Grilla -->
+    <div id="resultado" class="row g-4" itemscope itemtype="https://schema.org/ItemList" data-total="@total">
+        <meta itemprop="numberOfItems" content="@total" />
+
+        @if (items.Any())
+        {
+            var idx = 0;
+            foreach (var h in items)
+            {
+                var id = h.Id;
+                var nombre = h.NombreMascota;
+                var especie = h.Especie;
+                var anio = h.Anio?.ToString() ?? (h.FechaAdopcionTexto?.Split('/')?.LastOrDefault() ?? "");
+                var fecha = h.FechaAdopcionTexto;
+                var adoptante = h.AdoptanteNombre;
+                var resumen = h.Resumen;
+                var antes = h.FotoAntesUrl;
+                var despues = h.FotoDespuesUrl;
+
+                // Soporte URL bonita con slug si existe
+                var urlDetalle = !string.IsNullOrWhiteSpace(h.Slug) ? $"/historias/{h.Slug}" : $"/historias/{id}";
+
+                <div class="col-12 col-md-6 col-lg-4 historia"
+                     id="h-@id"
+                     data-nombre="@nombre"
+                     data-especie="@especie"
+                     data-anio="@anio"
+                     data-adoptante="@adoptante"
+                     data-resumen="@resumen"
+                     itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                    <meta itemprop="position" content="@(idx + 1)" />
+
+                    <article class="card border-0 shadow-sm h-100" itemscope itemtype="https://schema.org/CreativeWork">
+@*                         <div class="ba-card">
+                            <div class="ba-slider">
+                                <img src="@(string.IsNullOrWhiteSpace(antes) ? Url.Content("~/img/historias/placeholder_antes.jpg") : antes)"
+                                     alt="Antes - @nombre" loading="lazy" class="ba-img ba-before"
+                                     onerror="this.src='@Url.Content("~/img/historias/placeholder_antes.jpg")'">
+                                <img src="@(string.IsNullOrWhiteSpace(despues) ? Url.Content("~/img/historias/placeholder_despues.jpg") : despues)"
+                                     alt="Después - @nombre" loading="lazy" class="ba-img ba-after"
+                                     onerror="this.src='@Url.Content("~/img/historias/placeholder_despues.jpg")'">
+                                <input type="range" class="ba-range" min="0" max="100" value="50" aria-label="Comparar antes y después" />
+                            </div>
+                        </div> *@
+
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="badge rounded-pill text-bg-success-subtle">
+                                    <i class="bi bi-paw"></i> @(string.IsNullOrEmpty(especie) ? "Mascota" : especie)
+                                </span>
+                                @if (!string.IsNullOrEmpty(anio))
+                                {
+                                    <span class="badge rounded-pill text-bg-secondary">@anio</span>
+                                }
+                            </div>
+
+                            <h2 class="h5 mb-1" itemprop="name">@(!string.IsNullOrWhiteSpace(nombre) ? nombre : "Historia sin título")</h2>
+                            @if (!string.IsNullOrWhiteSpace(fecha) || !string.IsNullOrWhiteSpace(adoptante))
+                            {
+                                <div class="small text-muted mb-2">
+                                    @if (!string.IsNullOrWhiteSpace(fecha))
+                                    {
+                                        <span><i class="bi bi-calendar-event"></i> @fecha</span>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(adoptante))
+                                    {
+                                        <span class="ms-2"><i class="bi bi-person-heart"></i> @adoptante</span>
+                                    }
+                                </div>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(resumen))
+                            {
+                                <p class="text-muted mb-3" itemprop="abstract">@resumen</p>
+                            }
+                            <div class="mt-auto d-flex gap-2">
+                                <a class="btn btn-outline-primary btn-sm" href="@urlDetalle"><i class="bi bi-journal-text"></i> Ver historia</a>
+                                <a class="btn btn-outline-success btn-sm" href="/adopta"><i class="bi bi-heart"></i> Adoptar</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                idx++;
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="card border-0 shadow-sm text-center p-5">
+                    <div class="mx-auto mb-3" style="width:72px;height:72px;"><i class="bi bi-emoji-smile display-5 text-muted"></i></div>
+                    <h2 class="h4 mb-2">¡Pronto más historias felices!</h2>
+                    <p class="text-muted mb-4">Estamos preparando casos de éxito con fotos de antes y después.</p>
+                    <a class="btn btn-success" href="/historias/compartir"><i class="bi bi-upload"></i> Compartir mi historia</a>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- CTA -->
+    <div class="card border-0 shadow-sm mt-4">
+        <div class="card-body d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div>
+                <h3 class="h5 mb-1">¿Tienes una historia para inspirar?</h3>
+                <p class="mb-0 text-muted">Cuéntanos tu experiencia de adopción y motiva a otras familias.</p>
+            </div>
+            <a class="btn btn-primary" href="/historias/compartir"><i class="bi bi-stars"></i> Enviar historia</a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // -------- Before/After slider ----------
+        document.querySelectorAll('.ba-slider').forEach(slider => {
+          const after = slider.querySelector('.ba-after');
+          const range = slider.querySelector('.ba-range');
+          const set = v => after.style.clipPath = `inset(0 0 0 ${v}%)`;
+          set(50);
+          range.addEventListener('input', e => set(e.target.value));
+        });
+
+        // -------- Filtros (sin cambios) ----------
+        const normaliza = s => (s || '').toString().trim().toLowerCase();
+        const q = document.getElementById('q');
+        const selEsp = document.getElementById('especie');
+        const selAnio = document.getElementById('anio');
+        const cards = Array.from(document.querySelectorAll('.historia'));
+
+        function filtra() {
+          const txt = normaliza(q?.value);
+          const esp = normaliza(selEsp?.value);
+          const anio = normaliza(selAnio?.value);
+          let visibles = 0;
+
+          cards.forEach(c => {
+            const d = c.dataset;
+            const coincideTxt = !txt
+              || normaliza(d.nombre).includes(txt)
+              || normaliza(d.adoptante).includes(txt)
+              || normaliza(d.resumen).includes(txt);
+            const coincideEsp = !esp || normaliza(d.especie) === esp;
+            const coincideAnio = !anio || normaliza(d.anio) === anio;
+
+            const show = coincideTxt && coincideEsp && coincideAnio;
+            c.style.display = show ? '' : 'none';
+            if (show) visibles++;
+          });
+
+          document.getElementById('resultado')?.setAttribute('data-total', visibles);
+        }
+
+        ['input','change'].forEach(evt => {
+          q?.addEventListener(evt, filtra);
+          selEsp?.addEventListener(evt, filtra);
+          selAnio?.addEventListener(evt, filtra);
+        });
+        document.getElementById('btnLimpiar')?.addEventListener('click', () => {
+          q.value=''; selEsp.value=''; selAnio.value=''; filtra();
+        });
+        filtra();
+    </script>
+}
+
+<!-- JSON-LD -->
+<script type="application/ld+json">
+    {
+      "@@context":"https://schema.org",
+      "@@type":"CollectionPage",
+      "name":"Historias felices",
+      "mainEntity":{
+        "@@type":"ItemList",
+        "numberOfItems": @total,
+        "itemListElement":[
+    @{
+            var i = 0;
+            foreach (var h in items)
+            {
+                    var nombreJson = enc.Encode(h.NombreMascota ?? "Historia de adopción");
+                    var fechaJson = enc.Encode(h.FechaAdopcionTexto ?? "");
+                    @:{"@@type":"ListItem","position":@(i + 1),"item":{"@@type":"CreativeWork","name":"@nombreJson","datePublished":"@fechaJson"}}@(i < total - 1 ? "," : "")
+                    i++;
+            }
+    }
+        ]
+      }
+    }
+</script>

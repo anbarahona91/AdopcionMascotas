@@ -1,0 +1,143 @@
+﻿@using AdopcionMascotas.Models.ViewModels.Seguridad
+@model UsuarioRegistroViewModel
+@{
+    Layout = "_LoginLayout";
+    ViewData["Title"] = "Registro de Usuario";
+}
+
+<div class="container-fluid d-flex justify-content-center align-items-center min-vh-100 px-3">
+    <div class="card login-card p-3" style="width: 100%; max-width: 600px; height: 85%; max-height: 900px;">
+        <h5 class="mb-3 text-primary">
+            <i class="bi bi-person-plus"></i> Registro de Usuario
+        </h5>
+
+        <!-- Mensajes -->
+        @if (TempData["Error"] != null)
+        {
+            <div id="alerta-error" class="alert alert-danger">
+                <i class="bi bi-exclamation-triangle-fill"></i> @TempData["Error"]
+            </div>
+        }
+        @if (TempData["Success"] != null)
+        {
+            <div id="alerta-exito" class="alert alert-success">
+                <i class="bi bi-check-circle-fill"></i> @TempData["Success"]
+            </div>
+        }
+
+        <form method="post" asp-antiforgery="true">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Primer Nombre</label>
+                    <input asp-for="PrimerNombre" maxlength="15" class="form-control" required />
+                    <small class="form-text text-muted">Máximo 15 caracteres.</small>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Segundo Nombre</label>
+                    <input asp-for="SegundoNombre" maxlength="15" class="form-control" />
+                    <small class="form-text text-muted">Máximo 15 caracteres.</small>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Primer Apellido</label>
+                    <input asp-for="PrimerApellido" maxlength="15" class="form-control" required />
+                    <small class="form-text text-muted">Máximo 15 caracteres.</small>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Segundo Apellido</label>
+                    <input asp-for="SegundoApellido" maxlength="15" class="form-control" />
+                    <small class="form-text text-muted">Máximo 15 caracteres.</small>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label>Correo Electrónico</label>
+                <input asp-for="Correo" type="email" class="form-control" required />
+                <small class="form-text text-muted">
+                    Usaremos tu correo para confirmar tu cuenta y enviarte notificaciones.
+                </small>
+            </div>
+
+            <div class="mb-3">
+                <label>Contraseña</label>
+                <input asp-for="Clave" type="password" class="form-control" required />
+                <small class="form-text text-muted">
+                    La contraseña debe tener al menos <strong>8 caracteres</strong>, incluyendo:
+                    <strong>una mayúscula</strong>, <strong>una minúscula</strong>, <strong>un número</strong> y <strong>un símbolo</strong>.
+                </small>
+            </div>
+
+            <div class="mb-3">
+                <label>Confirmar Contraseña</label>
+                <input asp-for="ConfirmarClave" type="password" class="form-control" required />
+            </div>
+
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" asp-for="AceptoTerminos" id="chkTerminos" required />
+                <label class="form-check-label" for="chkTerminos">
+                    Acepto los <a href="/Legal/Terminos" target="_blank">Términos y Condiciones</a> y la
+                    <a href="/Legal/Privacidad" target="_blank">Política de Privacidad</a>.
+                </label>
+            </div>
+
+            <input type="hidden" asp-for="VersionTerminos" />
+
+            <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-person-check"></i> Registrar
+                </button>
+            </div>
+            <div class="d-grid mb-1">
+                <button type="button" class="btn btn-secondary" onclick="history.back()">
+                    <i class="bi bi-arrow-left"></i> Regresar
+                </button>
+            </div>
+
+        </form>
+
+        <hr />
+
+        <!-- Reportar problemas -->
+        <div class="text-center mt-1">
+            <p class="mb-2">¿Problemas durante el registro?</p>
+            <button class="btn btn-outline-danger btn-sm w-auto" data-bs-toggle="modal" data-bs-target="#modalReporteInconveniente">
+                <i class="bi bi-bug-fill"></i> Reportar Problema
+            </button>
+        </div>
+    </div>
+</div>
+
+@section Modals {
+    @await Html.PartialAsync("_ReporteInconvenienteModal")
+}
+
+@section Scripts {
+    <script src="~/lib/jquery-validation/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        setTimeout(() => {
+            const alertaError = document.getElementById('alerta-error');
+            const alertaExito = document.getElementById('alerta-exito');
+
+            if (alertaError) {
+                alertaError.style.transition = "opacity 0.5s ease-out";
+                alertaError.style.opacity = 0;
+                setTimeout(() => alertaError.remove(), 500);
+            }
+
+            if (alertaExito) {
+                alertaExito.style.transition = "opacity 0.5s ease-out";
+                alertaExito.style.opacity = 0;
+                setTimeout(() => alertaExito.remove(), 500);
+            }
+        }, 5000);
+    </script>
+}
+
+
+
+
+

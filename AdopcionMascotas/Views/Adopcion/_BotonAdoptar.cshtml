@@ -1,0 +1,42 @@
+﻿@{
+    var idMascota = (int)ViewData["IdMascota"];
+    var idRefugio = (int?)ViewData["IdRefugio"] ?? 0;
+    var estado = (ViewData["EstadoAdopcion"] as string ?? "").ToUpperInvariant();
+    bool disponible = estado == "DISPONIBLE";
+    var textoEstado = estado switch
+    {
+        "EN_PROCESO" => "En proceso",
+        "ADOPTADO" => "Adoptado",
+        _ => "No disponible"
+    };
+}
+
+@if (!disponible)
+{
+    <button class="btn btn-secondary w-100" disabled>@textoEstado</button>
+}
+else if (User.Identity?.IsAuthenticated != true)
+{
+    var returnUrl = (Context?.Request?.Path + Context?.Request?.QueryString).ToString();
+    <a class="btn btn-success w-100" href="@Url.Action("Index", "Login", new { returnUrl })">
+        <i class="bi bi-heart"></i> Adoptar (inicia sesión)
+    </a>
+}
+else if (idRefugio <= 0)
+{
+    <button class="btn btn-outline-danger w-100" disabled>Falta asignar refugio</button>
+}
+else
+{
+    <form asp-controller="Adopcion" asp-action="Solicitar" method="post" class="d-inline w-100">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="idMascota" value="@idMascota" />
+        <input type="hidden" name="idRefugio" value="@idRefugio" />
+        <div class="input-group">
+            <input name="mensaje" maxlength="500" class="form-control" placeholder="Mensaje para el refugio (opcional)" />
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-heart"></i> Adoptar
+            </button>
+        </div>
+    </form>
+}

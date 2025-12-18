@@ -1,0 +1,72 @@
+﻿@model AdopcionMascotas.Models.ViewModels.HistoriaFormularioViewModel
+
+@await Html.PartialAsync("_AlertsTempData")
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="NombreMascota" class="form-label"></label>
+        <input asp-for="NombreMascota" class="form-control" />
+        <span asp-validation-for="NombreMascota" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="Especie" class="form-label"></label>
+        <select asp-for="Especie" class="form-select">
+            <option>Perro</option>
+            <option>Gato</option>
+            <option>Otro</option>
+        </select>
+        <span asp-validation-for="Especie" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="FechaAdopcion" class="form-label"></label>
+        <input asp-for="FechaAdopcion" type="date" class="form-control" />
+        <span asp-validation-for="FechaAdopcion" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="AdoptanteNombre" class="form-label"></label>
+        <input asp-for="AdoptanteNombre" class="form-control" />
+        <span asp-validation-for="AdoptanteNombre" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Resumen" class="form-label">Resumen (máx. 400)</label>
+        <textarea asp-for="Resumen" rows="2" class="form-control"></textarea>
+        <span asp-validation-for="Resumen" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="RelatoHtml" class="form-label">Relato (HTML permitido)</label>
+        <textarea asp-for="RelatoHtml" rows="10" class="form-control"></textarea>
+        <div class="form-text">Puedes pegar HTML básico (p, br, strong, em, ul/li, etc.).</div>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">Foto ANTES</label>
+        <input asp-for="FotoAntes" id="FotoAntes" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+        @if (!string.IsNullOrWhiteSpace(Model.FotoAntesRuta))
+        {
+            <div class="mt-2">
+                <span class="small text-muted">Actual:</span><br />
+                <img src="@Model.FotoAntesRuta" class="img-fluid rounded" style="max-height:220px" alt="Antes actual" />
+            </div>
+        }
+        <img id="prevAntes" class="img-fluid rounded mt-2 d-none" alt="Preview antes" />
+        <input type="hidden" asp-for="FotoAntesRuta" />
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">Foto DESPUÉS</label>
+        <input asp-for="FotoDespues" id="FotoDespues" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+        @if (!string.IsNullOrWhiteSpace(Model.FotoDespuesRuta))
+        {
+            <div class="mt-2">
+                <span class="small text-muted">Actual:</span><br />
+                <img src="@Model.FotoDespuesRuta" class="img-fluid rounded" style="max-height:220px" alt="Después actual" />
+            </div>
+        }
+        <img id="prevDespues" class="img-fluid rounded mt-2 d-none" alt="Preview después" />
+        <input type="hidden" asp-for="FotoDespuesRuta" />
+    </div>
+</div>
